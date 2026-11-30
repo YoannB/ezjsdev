@@ -21,8 +21,8 @@ Les README et les commentaires du code sont en français. Il faut Node.js 18 ou 
 
 | Tag                      | Date       | Étape                                    |
 | ------------------------ | ---------- | ---------------------------------------- |
-| `step-01-first-neuron`   | 8 janvier  | Un neurone : y = w·x                     |
-| `step-02-neuron-bias`    | 8 janvier  | Un neurone avec biais : y = w·x + b      |
+| `step-01-first-neuron`   | 8 janvier  | Un neurone : y = w * x                   |
+| `step-02-neuron-bias`    | 8 janvier  | Un neurone avec biais : y = w * x + b    |
 | `step-03-neurons`        | 8 janvier  | Un réseau 1-3-1 et la rétropropagation   |
 | `step-04-x-squared`      | 14 janvier | Approximation de x²                      |
 | `step-05-mini-framework` | 16 janvier | Mini-framework et classification binaire |
@@ -54,9 +54,9 @@ Après l'entraînement (1 000 passages sur les données par défaut, les « épo
 
 ## Étape 2 : le biais
 
-Un poids seul ne représente que des droites qui passent par l'origine. Le neurone reçoit donc un biais `b` : `y = w·x + b`. Le biais a son propre gradient (`2 × erreur`), corrigé en même temps que le poids. Sur les mêmes données, l'entraînement retrouve `w = 3` et `b = 0`.
+Un poids seul ne représente que des droites qui passent par l'origine. Le neurone reçoit donc un biais `b` : `y = w * x + b`. Le biais a son propre gradient (`2 × erreur`), corrigé en même temps que le poids. Sur les mêmes données, l'entraînement retrouve `w = 3` et `b = 0`.
 
-[Code de l'étape 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
+[Code de l'étape 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
 
 ## Étape 3 : plusieurs neurones
 
@@ -73,7 +73,7 @@ this.hidden.backward(
 
 Les données restent `y = 3x`, un problème qu'un seul neurone résolvait déjà. L'intérêt de l'étape est la mécanique, qui servira ensuite à tout le reste.
 
-[Code de l'étape 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
+[Code de l'étape 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
 
 ## Étape 4 : x²
 
@@ -87,7 +87,7 @@ Une droite ne suffit plus : le réseau doit approcher `y = x²` sur l'intervalle
 
 Avec le modèle fourni, le réseau répond par exemple 6,25 pour 2,5 et 25,08 pour 5.
 
-[Code de l'étape 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
+[Code de l'étape 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
 
 ## Étape 5 : un mini-framework
 
@@ -101,7 +101,7 @@ Trois jeux de données sont fournis :
 
 Les deux derniers sont des problèmes de classification binaire : la sortie passe par une sigmoïde, qui donne une valeur entre 0 et 1, et l'erreur est mesurée par l'entropie croisée binaire. Le type de tâche est enregistré dans le modèle.
 
-[Code de l'étape 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
+[Code de l'étape 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
 
 ## Étape 6 : des images
 
@@ -109,7 +109,7 @@ Le même framework classe maintenant des photos. Le jeu de données `images` lit
 
 Sur 100 photos d'oranges, le réseau classe correctement toutes les images d'entraînement. Le README le précise : cette précision est mesurée sur les images apprises, pas sur des images nouvelles. Sur trois photos hors entraînement, la sortie vaut 0,99 pour une orange, 0,77 pour une clémentine et 0,08 pour un abricot.
 
-[Code de l'étape 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
+[Code de l'étape 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
 
 ## Étape 7 : les optimiseurs
 
@@ -122,7 +122,7 @@ Le README compare les trois méthodes sur XOR, en 2 000 époques et avec le mêm
 
 L'étape range aussi le projet : chaque jeu de données a son propre modèle dans `models/<nom>.json`, la sauvegarde passe par `Network.toJSON()`, et un jeu de données `linear` (y = 2x − 1) s'ajoute à la liste.
 
-[Code de l'étape 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
+[Code de l'étape 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
 
 ## Étape 8 : plusieurs classes
 
@@ -130,7 +130,7 @@ Dernière étape : le réseau peut avoir plusieurs sorties et choisir une classe
 
 L'exemple est pierre-feuille-ciseaux : pour chaque coup, le réseau doit donner celui qui le bat. Le problème est volontairement petit, il sert à vérifier la mécanique à plusieurs sorties.
 
-[Code de l'étape 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) · [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
+[Code de l'étape 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) | [ce qui change](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
 
 ## Ce que le projet n'est pas
 

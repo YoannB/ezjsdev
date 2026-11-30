@@ -8,7 +8,7 @@
         "cookies": "Cookies",
         "github": "GitHub",
         "menu": "Menú",
-        "tagline": "Sitios web y aplicaciones — React, TypeScript, Node.js",
+        "tagline": "Sitios web y aplicaciones: React, TypeScript, Node.js",
         "reminders": "Recordatorios",
         "about": "Sobre mí",
         "services": "Servicios",
@@ -66,7 +66,7 @@
         "successPrefix": "Respuesta de la IA: "
     },
     "common": {
-        "loading": "Cargando…",
+        "loading": "Cargando...",
         "close": "Cerrar",
         "newTab": "(nueva pestaña)"
     },
@@ -82,7 +82,7 @@
                 {
                     "heading": "Editor del sitio",
                     "body": [
-                        "El presente sitio web es editado por {editorName}, empresario individual que opera bajo el nombre comercial {tradeName}, inscrito con el número SIREN {siren} (código APE {apeCode} – Programación informática), registrado en el registro nacional de empresas, cuyo domicilio social está situado en {address}. Empresa individual sin capital social; actividad declarada el {declaredDate}.",
+                        "El presente sitio web es editado por {editorName}, empresario individual que opera bajo el nombre comercial {tradeName}, inscrito con el número SIREN {siren} (código APE {apeCode} - Programación informática), registrado en el registro nacional de empresas, cuyo domicilio social está situado en {address}. Empresa individual sin capital social; actividad declarada el {declaredDate}.",
                         "Director de la publicación: {publicationDirector}. Contacto: {contactEmail}."
                     ]
                 },
@@ -129,7 +129,7 @@
                 {
                     "heading": "Responsable del tratamiento",
                     "body": [
-                        "El responsable del tratamiento es {editorName}, empresario individual que opera bajo el nombre comercial {tradeName}, inscrito con el número SIREN {siren} (código APE {apeCode} – Programación informática), registrado en el registro nacional de empresas, con domicilio social situado en {address}.",
+                        "El responsable del tratamiento es {editorName}, empresario individual que opera bajo el nombre comercial {tradeName}, inscrito con el número SIREN {siren} (código APE {apeCode} - Programación informática), registrado en el registro nacional de empresas, con domicilio social situado en {address}.",
                         "Contacto: {contactEmail}. Para cualquier cuestión relacionada con la protección de datos, puede utilizar esta dirección de correo electrónico."
                     ]
                 },
@@ -459,7 +459,7 @@
     },
     "meta": {
         "home": {
-            "title": "ezjsdev — Desarrollador full-stack React, TypeScript, Node.js en Nantes",
+            "title": "ezjsdev - Desarrollador full-stack React, TypeScript, Node.js en Nantes",
             "description": "Yoann Barbier, desarrollador full-stack independiente en Nantes (Francia): sitios y aplicaciones web con React, TypeScript y Node.js, desarrollados con IA sin perder el control de la calidad."
         }
     },
@@ -474,7 +474,7 @@
         "policy": "Política de privacidad de Disqus",
         "show": "Mostrar los comentarios",
         "always": "Mostrar siempre los comentarios",
-        "loading": "Cargando los comentarios…"
+        "loading": "Cargando los comentarios..."
     },
     "ide": {
         "skip": "Ir al contenido",
@@ -525,8 +525,8 @@
         }
     },
     "siteHome": {
-        "kicker": "Yoann Barbier · Nantes, Francia",
-        "title": "Desarrollador full-stack — React, TypeScript, Node.js",
+        "kicker": "Yoann Barbier, Nantes, Francia",
+        "title": "Desarrollador full-stack: React, TypeScript, Node.js",
         "lead": "Desarrollador full-stack independiente en Nantes, creo y hago evolucionar sitios y aplicaciones web en JavaScript y TypeScript, hoy con la ayuda de la IA. Cuido la calidad del código, las pruebas y la solidez de lo que entrego.",
         "approachTitle": "Mi forma de trabajar",
         "approach": [
@@ -544,7 +544,7 @@
     },
     "demo": {
         "trigger": "Generar un sitio",
-        "running": "Demostración en curso…",
+        "running": "Demostración en curso...",
         "replay": "Repetir la demostración",
         "replayShort": "Repetir",
         "note": "Demostración simulada en el terminal: no se genera ni se despliega ningún sitio real.",

@@ -38,19 +38,19 @@ export async function Home({ locale }: { locale: string }) {
                         ))}
                     </ul>
                     <Link href="/services" className="latest-articles__all">
-                        {t("servicesAll")} →
+                        {t("servicesAll")} {"->"}
                     </Link>
                 </Section>
                 <Section id="projects" title={t("projectsTitle")} className="ez-home__projects">
                     <ul>
                         {PROJECTS.map((project) => (
                             <li key={project.id}>
-                                <strong>{tp(`items.${project.id}.name`)}</strong> — {tp(`items.${project.id}.tagline`)}
+                                <strong>{tp(`items.${project.id}.name`)}</strong> - {tp(`items.${project.id}.tagline`)}
                             </li>
                         ))}
                     </ul>
                     <Link href="/projects" className="latest-articles__all">
-                        {t("projectsAll")} →
+                        {t("projectsAll")} {"->"}
                     </Link>
                 </Section>
                 <LatestArticles locale={locale} />

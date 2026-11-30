@@ -17,7 +17,7 @@ Kurze Zusammenfassung des Problems, wir haben:
 - Eine Ebene mit x- und y-Koordinaten zwischen -1000000 und 1000000
 - Und zwei Listen von Ganzzahlen zwischen 100 und 1000, die den 2 Seiten eines Rechtecks entsprechen.
 
-Ziel des Spiels ist es, mit den Rechtecken „Löcher“ zu bilden.
+Ziel des Spiels ist es, mit den Rechtecken "Löcher" zu bilden.
 
 Die Formel für die Punktzahl lautet **Anzahl der Löcher x Anzahl der Löcher x Summe der Fläche der Löcher**.
 

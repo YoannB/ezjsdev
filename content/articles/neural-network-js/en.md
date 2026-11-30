@@ -21,8 +21,8 @@ The READMEs and the code comments are in French. Node.js 18 or later is required
 
 | Tag                      | Date       | Step                                     |
 | ------------------------ | ---------- | ---------------------------------------- |
-| `step-01-first-neuron`   | January 8  | One neuron: y = w·x                      |
-| `step-02-neuron-bias`    | January 8  | One neuron with a bias: y = w·x + b      |
+| `step-01-first-neuron`   | January 8  | One neuron: y = w * x                    |
+| `step-02-neuron-bias`    | January 8  | One neuron with a bias: y = w * x + b    |
 | `step-03-neurons`        | January 8  | A 1-3-1 network and backpropagation      |
 | `step-04-x-squared`      | January 14 | Approximating x²                         |
 | `step-05-mini-framework` | January 16 | Mini-framework and binary classification |
@@ -54,9 +54,9 @@ After training (1,000 passes over the data by default, the "epochs"), the weight
 
 ## Step 2: the bias
 
-A single weight can only represent lines that go through the origin. So the neuron gets a bias `b`: `y = w·x + b`. The bias has its own gradient (`2 × error`), corrected at the same time as the weight. On the same data, training finds `w = 3` and `b = 0`.
+A single weight can only represent lines that go through the origin. So the neuron gets a bias `b`: `y = w * x + b`. The bias has its own gradient (`2 × error`), corrected at the same time as the weight. On the same data, training finds `w = 3` and `b = 0`.
 
-[Step 2 code](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
+[Step 2 code](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
 
 ## Step 3: several neurons
 
@@ -73,7 +73,7 @@ this.hidden.backward(
 
 The data is still `y = 3x`, a problem a single neuron already solved. The point of this step is the mechanics, which everything else builds on.
 
-[Step 3 code](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
+[Step 3 code](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
 
 ## Step 4: x²
 
@@ -87,7 +87,7 @@ A line is no longer enough: the network must approximate `y = x²` on the interv
 
 With the model provided, the network answers for example 6.25 for 2.5 and 25.08 for 5.
 
-[Step 4 code](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
+[Step 4 code](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
 
 ## Step 5: a mini-framework
 
@@ -101,7 +101,7 @@ Three datasets are provided:
 
 The last two are binary classification problems: the output goes through a sigmoid, which gives a value between 0 and 1, and the error is measured with binary cross-entropy. The task type is saved in the model.
 
-[Step 5 code](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
+[Step 5 code](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
 
 ## Step 6: images
 
@@ -109,7 +109,7 @@ The same framework now classifies photos. The `images` dataset reads JPEG files,
 
 On 100 orange photos, the network correctly classifies every training image. The README says so: this accuracy is measured on the learned images, not on new ones. On three photos outside the training set, the output is 0.99 for an orange, 0.77 for a clementine and 0.08 for an apricot.
 
-[Step 6 code](https://github.com/YoannB/neural-network-js/tree/step-06-images) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
+[Step 6 code](https://github.com/YoannB/neural-network-js/tree/step-06-images) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
 
 ## Step 7: optimizers
 
@@ -122,7 +122,7 @@ The README compares the three methods on XOR, over 2,000 epochs and with the sam
 
 The step also tidies up the project: each dataset has its own model in `models/<name>.json`, saving goes through `Network.toJSON()`, and a `linear` dataset (y = 2x − 1) joins the list.
 
-[Step 7 code](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
+[Step 7 code](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
 
 ## Step 8: several classes
 
@@ -130,7 +130,7 @@ Last step: the network can have several outputs and choose one class among sever
 
 The example is rock-paper-scissors: for each move, the network must give the one that beats it. The problem is deliberately small; it is there to check the multi-output mechanics.
 
-[Step 8 code](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) · [what changes](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
+[Step 8 code](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) | [what changes](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
 
 ## What the project is not
 

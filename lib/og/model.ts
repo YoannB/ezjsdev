@@ -58,16 +58,16 @@ export function matchEntry<H extends string>(
 export const entryLogicalPath = (itemHref: string, slug: string): string => itemHref.replace("[slug]", slug);
 
 /**
- * `text` cut to at most `max` characters on a word boundary, with an ellipsis. A single word
+ * `text` cut to at most `max` characters on a word boundary, with an ellipsis ("...", counted in `max`). A single word
  * longer than the limit is cut inside the word. Whitespace runs are collapsed first.
  */
 export function truncate(text: string, max: number): string {
     const clean = text.replace(/\s+/g, " ").trim();
     if (clean.length <= max) return clean;
-    const cut = clean.slice(0, max - 1);
+    const cut = clean.slice(0, max - 3);
     const space = cut.lastIndexOf(" ");
     const head = space > max / 2 ? cut.slice(0, space) : cut;
-    return `${head.replace(/[\s,.;:!?—–-]+$/, "")}…`;
+    return `${head.replace(/[\s,.;:!?—–-]+$/, "")}...`;
 }
 
 /** Title font size (px) by length: short titles big, long ones smaller so 3 lines always fit. */

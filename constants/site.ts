@@ -28,7 +28,7 @@ import { normalizeSiteUrl } from "../lib/site-url";
 
 export const SITE_NAME = "ezjsdev";
 /** Root metadata fallbacks (pages set their own localized title/description). */
-export const DEFAULT_TITLE = "ezjsdev — Sites web & applications React, TypeScript, Node.js";
+export const DEFAULT_TITLE = "ezjsdev - Sites web & applications React, TypeScript, Node.js";
 export const DEFAULT_DESCRIPTION =
     "Yoann Barbier, développeur full-stack indépendant à Nantes : conception, architecture et évolution d'applications web React, TypeScript et Node.js.";
 export const GITHUB_URL = "https://github.com/YoannB/ezjsdev";

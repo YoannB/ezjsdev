@@ -8,7 +8,7 @@
         "cookies": "Cookies",
         "github": "GitHub",
         "menu": "Menu",
-        "tagline": "Websites & web apps — React, TypeScript, Node.js",
+        "tagline": "Websites & web apps: React, TypeScript, Node.js",
         "reminders": "Reminders",
         "about": "About",
         "services": "Services",
@@ -66,7 +66,7 @@
         "successPrefix": "AI reply: "
     },
     "common": {
-        "loading": "Loading…",
+        "loading": "Loading...",
         "close": "Close",
         "newTab": "(new tab)"
     },
@@ -82,7 +82,7 @@
                 {
                     "heading": "Site publisher",
                     "body": [
-                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} – Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Sole proprietorship without share capital; activity declared on {declaredDate}.",
+                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Sole proprietorship without share capital; activity declared on {declaredDate}.",
                         "Publication director: {publicationDirector}. Contact: {contactEmail}."
                     ]
                 },
@@ -129,7 +129,7 @@
                 {
                     "heading": "Data controller",
                     "body": [
-                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} – Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
+                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
                         "Contact: {contactEmail}. For any question regarding data protection, you may use this e-mail address."
                     ]
                 },
@@ -459,7 +459,7 @@
     },
     "meta": {
         "home": {
-            "title": "ezjsdev — Full-stack developer, React, TypeScript, Node.js, Nantes",
+            "title": "ezjsdev - Full-stack developer, React, TypeScript, Node.js, Nantes",
             "description": "Yoann Barbier, freelance full-stack developer in Nantes, France: websites and web applications with React, TypeScript and Node.js, built with AI while keeping control of quality."
         }
     },
@@ -474,7 +474,7 @@
         "policy": "Disqus privacy policy",
         "show": "Show comments",
         "always": "Always show comments",
-        "loading": "Loading comments…"
+        "loading": "Loading comments..."
     },
     "ide": {
         "skip": "Skip to content",
@@ -497,8 +497,8 @@
         "shareCard": "Share card",
         "captureCaption": "Site capture",
         "captureAlt": {
-            "axons": "Screenshot of the Axons home page in French: the title “Le boilerplate Next.js pour vos sites SEO” and the “Voir la démo” and “Plan du site” buttons.",
-            "idealco": "Screenshot of the idealco.fr home page, in French: the title “Réalisez vos projets territoriaux grâce à notre réseau d'entraide & nos formations” and the “Se connecter” and “Créer un compte” buttons."
+            "axons": "Screenshot of the Axons home page in French: the title \"Le boilerplate Next.js pour vos sites SEO\" and the \"Voir la démo\" and \"Plan du site\" buttons.",
+            "idealco": "Screenshot of the idealco.fr home page, in French: the title \"Réalisez vos projets territoriaux grâce à notre réseau d'entraide & nos formations\" and the \"Se connecter\" and \"Créer un compte\" buttons."
         },
         "openSite": "Open the site",
         "terminal": "Terminal",
@@ -525,8 +525,8 @@
         }
     },
     "siteHome": {
-        "kicker": "Yoann Barbier · Nantes, France",
-        "title": "Full-stack developer — React, TypeScript, Node.js",
+        "kicker": "Yoann Barbier, Nantes, France",
+        "title": "Full-stack developer: React, TypeScript, Node.js",
         "lead": "A freelance full-stack developer in Nantes, I build and evolve websites and web applications in JavaScript and TypeScript, now with the help of AI. I pay close attention to code quality, tests and the reliability of what I deliver.",
         "approachTitle": "How I work",
         "approach": [
@@ -544,7 +544,7 @@
     },
     "demo": {
         "trigger": "Generate a site",
-        "running": "Demo running…",
+        "running": "Demo running...",
         "replay": "Replay the demo",
         "replayShort": "Replay",
         "note": "Simulated demo in the terminal: no site is actually generated or deployed.",
@@ -570,8 +570,8 @@
                 "Light and dark themes"
             ],
             "open": "Open the site",
-            "thumbAlt": "Screenshot of the Axons home page in French: the title “Le boilerplate Next.js pour vos sites SEO” and the “Voir la démo” and “Plan du site” buttons.",
-            "thumbError": "Preview unavailable. The “Open the site” link still works."
+            "thumbAlt": "Screenshot of the Axons home page in French: the title \"Le boilerplate Next.js pour vos sites SEO\" and the \"Voir la démo\" and \"Plan du site\" buttons.",
+            "thumbError": "Preview unavailable. The \"Open the site\" link still works."
         }
     }
 }

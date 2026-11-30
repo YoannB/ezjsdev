@@ -8,7 +8,7 @@
         "cookies": "Cookies",
         "github": "GitHub",
         "menu": "Menü",
-        "tagline": "Websites & Webanwendungen — React, TypeScript, Node.js",
+        "tagline": "Websites & Webanwendungen: React, TypeScript, Node.js",
         "reminders": "Merkzettel",
         "about": "Über mich",
         "services": "Leistungen",
@@ -66,7 +66,7 @@
         "successPrefix": "KI-Antwort: "
     },
     "common": {
-        "loading": "Laden…",
+        "loading": "Laden...",
         "close": "Schließen",
         "newTab": "(neuer Tab)"
     },
@@ -82,7 +82,7 @@
                 {
                     "heading": "Herausgeber der Website",
                     "body": [
-                        "Diese Website wird von {editorName} herausgegeben, einem Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} – Softwareprogrammierung), im nationalen Unternehmensregister registriert, mit Sitz in {address}. Einzelunternehmen ohne Gesellschaftskapital; Tätigkeit erklärt am {declaredDate}.",
+                        "Diese Website wird von {editorName} herausgegeben, einem Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} - Softwareprogrammierung), im nationalen Unternehmensregister registriert, mit Sitz in {address}. Einzelunternehmen ohne Gesellschaftskapital; Tätigkeit erklärt am {declaredDate}.",
                         "Verantwortlich für die Veröffentlichung: {publicationDirector}. Kontakt: {contactEmail}."
                     ]
                 },
@@ -129,7 +129,7 @@
                 {
                     "heading": "Verantwortlicher",
                     "body": [
-                        "Verantwortlicher für die Verarbeitung ist {editorName}, Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} – Softwareprogrammierung), registriert im nationalen Unternehmensregister, mit Sitz in {address}.",
+                        "Verantwortlicher für die Verarbeitung ist {editorName}, Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} - Softwareprogrammierung), registriert im nationalen Unternehmensregister, mit Sitz in {address}.",
                         "Kontakt: {contactEmail}. Für Fragen zum Datenschutz können Sie diese E-Mail-Adresse verwenden."
                     ]
                 },
@@ -276,7 +276,7 @@
                             "when": ["ads", "!gtm"]
                         },
                         {
-                            "text": "Kommentar-Cookies (Disqus): Der Kommentarbereich wird erst nach einem Klick auf „Kommentare anzeigen“ oder Ihrer Zustimmung zu den Kommentaren von Disqus, einem Drittanbieterdienst, geladen; Disqus kann dann eigene Cookies setzen, die in seiner Datenschutzerklärung beschrieben sind (https://disqus.com/privacy-policy/). Eine Ablehnung verhindert nie das Lesen der Inhalte.",
+                            "text": "Kommentar-Cookies (Disqus): Der Kommentarbereich wird erst nach einem Klick auf \"Kommentare anzeigen\" oder Ihrer Zustimmung zu den Kommentaren von Disqus, einem Drittanbieterdienst, geladen; Disqus kann dann eigene Cookies setzen, die in seiner Datenschutzerklärung beschrieben sind (https://disqus.com/privacy-policy/). Eine Ablehnung verhindert nie das Lesen der Inhalte.",
                             "when": ["comments"]
                         }
                     ]
@@ -289,7 +289,7 @@
                             "when": ["consent"]
                         },
                         {
-                            "text": "Bis Sie Ihre Zustimmung erteilen, werden nur strikt erforderliche Cookies gesetzt. Ihre Wahl wird gespeichert und kann jederzeit über den Link „Cookies“ im Footer geändert werden.",
+                            "text": "Bis Sie Ihre Zustimmung erteilen, werden nur strikt erforderliche Cookies gesetzt. Ihre Wahl wird gespeichert und kann jederzeit über den Link \"Cookies\" im Footer geändert werden.",
                             "when": ["consent"]
                         }
                     ]
@@ -311,7 +311,7 @@
                     "heading": "Ihre Entscheidungen",
                     "body": [
                         {
-                            "text": "Sie können nicht essenzielle Cookies jederzeit über das Banner oder die Seite „Cookies“ akzeptieren oder ablehnen.",
+                            "text": "Sie können nicht essenzielle Cookies jederzeit über das Banner oder die Seite \"Cookies\" akzeptieren oder ablehnen.",
                             "when": ["consent"]
                         },
                         "Sie können Ihren Browser auch so konfigurieren, dass Cookies blockiert oder gelöscht werden; einige Funktionen der Website funktionieren dann möglicherweise nicht korrekt."
@@ -436,7 +436,7 @@
                 "idealco": {
                     "name": "Idealco",
                     "tagline": "Neugestaltung von idealco.fr mit Next.js 14+",
-                    "context": "Neugestaltung der Website idealco.fr mit Next.js 14+, von 2023 bis 2025, nach einer ersten Zusammenarbeit mit Idealco 2021–2022.",
+                    "context": "Neugestaltung der Website idealco.fr mit Next.js 14+, von 2023 bis 2025, nach einer ersten Zusammenarbeit mit Idealco 2021-2022.",
                     "role": "Freiberuflicher Full-Stack-Entwickler."
                 }
             },
@@ -459,7 +459,7 @@
     },
     "meta": {
         "home": {
-            "title": "ezjsdev — Full-Stack-Entwickler für React, TypeScript, Node.js in Nantes",
+            "title": "ezjsdev - Full-Stack-Entwickler für React, TypeScript, Node.js in Nantes",
             "description": "Yoann Barbier, freiberuflicher Full-Stack-Entwickler in Nantes (Frankreich): Websites und Webanwendungen mit React, TypeScript und Node.js, mit KI entwickelt, ohne die Qualität aus der Hand zu geben."
         }
     },
@@ -474,7 +474,7 @@
         "policy": "Datenschutzerklärung von Disqus",
         "show": "Kommentare anzeigen",
         "always": "Kommentare immer anzeigen",
-        "loading": "Kommentare werden geladen…"
+        "loading": "Kommentare werden geladen..."
     },
     "ide": {
         "skip": "Zum Inhalt springen",
@@ -497,8 +497,8 @@
         "shareCard": "Vorschau beim Teilen",
         "captureCaption": "Screenshot der Website",
         "captureAlt": {
-            "axons": "Screenshot der Axons-Startseite auf Französisch: Titel „Le boilerplate Next.js pour vos sites SEO“ und die Schaltflächen „Voir la démo“ und „Plan du site“.",
-            "idealco": "Screenshot der Startseite von idealco.fr auf Französisch: Titel „Réalisez vos projets territoriaux grâce à notre réseau d'entraide & nos formations“ und die Schaltflächen „Se connecter“ und „Créer un compte“."
+            "axons": "Screenshot der Axons-Startseite auf Französisch: Titel \"Le boilerplate Next.js pour vos sites SEO\" und die Schaltflächen \"Voir la démo\" und \"Plan du site\".",
+            "idealco": "Screenshot der Startseite von idealco.fr auf Französisch: Titel \"Réalisez vos projets territoriaux grâce à notre réseau d'entraide & nos formations\" und die Schaltflächen \"Se connecter\" und \"Créer un compte\"."
         },
         "openSite": "Website öffnen",
         "terminal": "Terminal",
@@ -525,8 +525,8 @@
         }
     },
     "siteHome": {
-        "kicker": "Yoann Barbier · Nantes, Frankreich",
-        "title": "Full-Stack-Entwickler — React, TypeScript, Node.js",
+        "kicker": "Yoann Barbier, Nantes, Frankreich",
+        "title": "Full-Stack-Entwickler: React, TypeScript, Node.js",
         "lead": "Als freiberuflicher Full-Stack-Entwickler in Nantes entwickle ich Websites und Webanwendungen in JavaScript und TypeScript, heute mit Unterstützung von KI. Dabei achte ich auf Codequalität, Tests und die Zuverlässigkeit dessen, was ich liefere.",
         "approachTitle": "Wie ich arbeite",
         "approach": [
@@ -544,7 +544,7 @@
     },
     "demo": {
         "trigger": "Website generieren",
-        "running": "Demo läuft…",
+        "running": "Demo läuft...",
         "replay": "Demo wiederholen",
         "replayShort": "Wiederholen",
         "note": "Simulierte Demo im Terminal: Es wird keine Website tatsächlich generiert oder bereitgestellt.",
@@ -570,8 +570,8 @@
                 "Helles und dunkles Design"
             ],
             "open": "Website öffnen",
-            "thumbAlt": "Screenshot der Axons-Startseite auf Französisch: Titel „Le boilerplate Next.js pour vos sites SEO“ und die Schaltflächen „Voir la démo“ und „Plan du site“.",
-            "thumbError": "Vorschau nicht verfügbar. Der Link „Website öffnen“ funktioniert weiterhin."
+            "thumbAlt": "Screenshot der Axons-Startseite auf Französisch: Titel \"Le boilerplate Next.js pour vos sites SEO\" und die Schaltflächen \"Voir la démo\" und \"Plan du site\".",
+            "thumbError": "Vorschau nicht verfügbar. Der Link \"Website öffnen\" funktioniert weiterhin."
         }
     }
 }
