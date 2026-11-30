@@ -39,7 +39,7 @@ test.describe("IDE shell — desktop", () => {
         );
         await expect(footer.getByRole("link", { name: "Plan du site" })).toBeVisible();
         // Real anchors in the tree too (crawlable, open-in-new-tab).
-        await expect(fileItem(page, /^page\.tsx — ezjsdev/)).toHaveAttribute("href", /.+/);
+        await expect(fileItem(page, /^page\.tsx - ezjsdev/)).toHaveAttribute("href", /.+/);
     });
 
     test("folders open and close", async ({ page }) => {
@@ -122,7 +122,7 @@ test.describe("IDE shell — desktop", () => {
         await page.keyboard.press("ArrowRight"); // open
         await expect(sitemap).toHaveAttribute("aria-expanded", "true");
         await page.keyboard.press("ArrowUp"); // Contact/page.tsx (folder open by default)
-        await expect(fileItem(page, /^page\.tsx — Contact/)).toBeFocused();
+        await expect(fileItem(page, /^page\.tsx - Contact/)).toBeFocused();
         await page.keyboard.press("ArrowUp"); // Contact folder
         await expect(folder(page, "Contact")).toBeFocused();
         await page.keyboard.press("ArrowUp"); // Pense-betes folder (closed)
@@ -227,7 +227,7 @@ test.describe("IDE shell — mobile (375px)", () => {
         const burger = page.getByRole("button", { name: "Ouvrir l'explorateur" });
         await burger.click();
         await expect(explorer).toBeVisible();
-        await expect(fileItem(page, /^page\.tsx — ezjsdev/)).toBeFocused();
+        await expect(fileItem(page, /^page\.tsx - ezjsdev/)).toBeFocused();
         await page.keyboard.press("Escape");
         await expect(explorer).toBeHidden();
         await expect(burger).toBeFocused();

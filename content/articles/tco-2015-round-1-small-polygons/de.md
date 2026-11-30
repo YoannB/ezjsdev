@@ -61,14 +61,14 @@ Hier das Ergebnis meines Algorithmus für einige Testfälle:
 
 ## Lösung
 
-> Eine Sache habe ich übersehen: die „Polygonization“, den Algorithmus, mit dem sich „schnell“ ein einfaches Polygon bilden ließ (stattdessen habe ich die Punkte polar sortiert -> das ergibt einen Stern, der sich danach schwerer optimieren und zerlegen lässt...)
+> Eine Sache habe ich übersehen: die "Polygonization", den Algorithmus, mit dem sich "schnell" ein einfaches Polygon bilden ließ (stattdessen habe ich die Punkte polar sortiert -> das ergibt einen Stern, der sich danach schwerer optimieren und zerlegen lässt...)
 
 ![Screenshot Seed 5 sortclockwise](/articles/tco-2015-round-1-small-polygons/smallpolygons-seed5-sortclockwise.png)
 
 > **Polygonization**:
 >
 > 1. Berechnung des Dreiecks mit der kleinsten Fläche aus der Liste der Punkte (das sind die ersten 3 geordneten Punkte)
-> 2. für jede „Kante“ (Seite des Polygons zwischen den Punkten i und i + 1) Berechnung des Kantenmittelpunkts; unter allen verbleibenden Punkten behält man den, der einer Kante am nächsten liegt
+> 2. für jede "Kante" (Seite des Polygons zwischen den Punkten i und i + 1) Berechnung des Kantenmittelpunkts; unter allen verbleibenden Punkten behält man den, der einer Kante am nächsten liegt
 > 3. Einfügen des Punktes zwischen die 2 Punkte der Polygonkante
 > 4. 2 und 3 wiederholen, bis alle Punkte verwendet sind
 

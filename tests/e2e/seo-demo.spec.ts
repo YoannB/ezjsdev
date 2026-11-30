@@ -111,7 +111,7 @@ test.describe("SEO site demo — desktop", () => {
         // Not natively disabled (Playwright's toBeEnabled() reads aria-disabled, so check the property).
         await expect(homeButton(page)).toHaveJSProperty("disabled", false);
         await expect(homeButton(page)).toBeFocused();
-        await expect(homeButton(page)).toHaveText("Démonstration en cours…");
+        await expect(homeButton(page)).toHaveText("Démonstration en cours...");
         await expect(terminalButton(page)).toHaveAttribute("aria-busy", "true");
         await expect(lines(page).nth(1)).toBeVisible();
         const before = await lines(page).count();

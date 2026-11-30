@@ -156,7 +156,7 @@ test.describe("Content pages", () => {
             mainEntity: {
                 "@type": "Person",
                 name: "Yoann Barbier",
-                jobTitle: "Développeur full-stack — React, TypeScript, Node.js",
+                jobTitle: "Développeur full-stack : React, TypeScript, Node.js",
                 sameAs: [PROFILE.linkedinUrl],
                 address: { addressLocality: "Nantes", addressCountry: "FR" },
             },

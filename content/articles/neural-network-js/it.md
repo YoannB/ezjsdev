@@ -21,8 +21,8 @@ I README e i commenti del codice sono in francese. Serve Node.js 18 o successivo
 
 | Tag                      | Data       | Tappa                                    |
 | ------------------------ | ---------- | ---------------------------------------- |
-| `step-01-first-neuron`   | 8 gennaio  | Un neurone: y = w·x                      |
-| `step-02-neuron-bias`    | 8 gennaio  | Un neurone con bias: y = w·x + b         |
+| `step-01-first-neuron`   | 8 gennaio  | Un neurone: y = w * x                    |
+| `step-02-neuron-bias`    | 8 gennaio  | Un neurone con bias: y = w * x + b       |
 | `step-03-neurons`        | 8 gennaio  | Una rete 1-3-1 e la retropropagazione    |
 | `step-04-x-squared`      | 14 gennaio | Approssimazione di x²                    |
 | `step-05-mini-framework` | 16 gennaio | Mini-framework e classificazione binaria |
@@ -54,9 +54,9 @@ Dopo l'addestramento (1000 passaggi sui dati per impostazione predefinita, le «
 
 ## Tappa 2: il bias
 
-Un peso da solo rappresenta soltanto rette che passano per l'origine. Il neurone riceve quindi un bias `b`: `y = w·x + b`. Il bias ha il suo gradiente (`2 × errore`), corretto insieme al peso. Sugli stessi dati, l'addestramento trova `w = 3` e `b = 0`.
+Un peso da solo rappresenta soltanto rette che passano per l'origine. Il neurone riceve quindi un bias `b`: `y = w * x + b`. Il bias ha il suo gradiente (`2 × errore`), corretto insieme al peso. Sugli stessi dati, l'addestramento trova `w = 3` e `b = 0`.
 
-[Codice della tappa 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
+[Codice della tappa 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
 
 ## Tappa 3: più neuroni
 
@@ -73,7 +73,7 @@ this.hidden.backward(
 
 I dati restano `y = 3x`, un problema che un solo neurone risolveva già. L'interesse della tappa è il meccanismo, su cui poggia tutto il resto.
 
-[Codice della tappa 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
+[Codice della tappa 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
 
 ## Tappa 4: x²
 
@@ -87,7 +87,7 @@ Una retta non basta più: la rete deve approssimare `y = x²` sull'intervallo [0
 
 Con il modello fornito, la rete risponde per esempio 6,25 per 2,5 e 25,08 per 5.
 
-[Codice della tappa 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
+[Codice della tappa 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
 
 ## Tappa 5: un mini-framework
 
@@ -101,7 +101,7 @@ Sono forniti tre dataset:
 
 Gli ultimi due sono problemi di classificazione binaria: l'uscita passa per una sigmoide, che dà un valore tra 0 e 1, e l'errore è misurato con l'entropia incrociata binaria. Il tipo di compito è salvato nel modello.
 
-[Codice della tappa 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
+[Codice della tappa 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
 
 ## Tappa 6: le immagini
 
@@ -109,7 +109,7 @@ Lo stesso framework ora classifica foto. Il dataset `images` legge file JPEG, li
 
 Su 100 foto di arance, la rete classifica correttamente tutte le immagini di addestramento. Il README lo precisa: questa accuratezza è misurata sulle immagini apprese, non su immagini nuove. Su tre foto fuori dall'addestramento, l'uscita vale 0,99 per un'arancia, 0,77 per un mandarino clementino e 0,08 per un'albicocca.
 
-[Codice della tappa 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
+[Codice della tappa 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
 
 ## Tappa 7: gli ottimizzatori
 
@@ -122,7 +122,7 @@ Il README confronta i tre metodi su XOR, in 2000 epoche e con lo stesso tasso di
 
 La tappa mette anche in ordine il progetto: ogni dataset ha il suo modello in `models/<nome>.json`, il salvataggio passa per `Network.toJSON()` e si aggiunge un dataset `linear` (y = 2x − 1).
 
-[Codice della tappa 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
+[Codice della tappa 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
 
 ## Tappa 8: più classi
 
@@ -130,7 +130,7 @@ Ultima tappa: la rete può avere più uscite e scegliere una classe tra diverse.
 
 L'esempio è sasso-carta-forbici: per ogni mossa, la rete deve indicare quella che la batte. Il problema è volutamente piccolo: serve a verificare il meccanismo a più uscite.
 
-[Codice della tappa 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) · [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
+[Codice della tappa 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) | [cosa cambia](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
 
 ## Cosa il progetto non è
 

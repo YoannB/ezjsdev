@@ -17,7 +17,7 @@ Site en ligne : https://ezjsdev.netlify.app
   confidentialité et cookies.
 - **Démonstration « Générer un site »** : déroulé simulé dans le terminal, sans appel IA, qui aboutit à la présentation
   d'Axons.
-- **Articles** : 15 articles d'archives (2013-2015 : Node.js, Angular, Stylus, TopCoder TCO…), avec coloration du code
+- **Articles** : 15 articles d'archives (2013-2015 : Node.js, Angular, Stylus, TopCoder TCO...), avec coloration du code
   au rendu serveur.
 - **Pense-bêtes** : 14 aide-mémoire techniques (2013-2017), une deuxième collection Markdown.
 - **Badges et commentaires** : badge « Nouveau » pendant 90 jours, « Archive » avant 2018 ; commentaires Disqus sur les
@@ -30,10 +30,10 @@ dans [`mockups/`](mockups/). Le site en ligne fait référence.
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Material UI 9 derrière une API neutre · `next-intl` 4 ·
-Vitest, Playwright, Storybook 10 · Netlify.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, Material UI 9 derrière une API neutre, `next-intl` 4,
+Vitest, Playwright, Storybook 10, Netlify.
 
-**Version : ezjsdev 0.4.0, basé sur Axons [v0.17.0](https://github.com/YoannB/axons/tree/v0.17.0).**
+**Version : ezjsdev 0.4.1, basé sur Axons [v0.17.0](https://github.com/YoannB/axons/tree/v0.17.0).**
 
 ezjsdev est construit sur le boilerplate [Axons](https://github.com/YoannB/axons) : l'architecture, les conventions et
 la documentation technique viennent de là. `AGENTS.md` et `docs/` sont la documentation (en anglais) du moteur pour
@@ -84,14 +84,14 @@ Référence complète et commentée : [`.env.example`](.env.example). Valeurs d'
 ## Où vit le code propre à ezjsdev
 
 Depuis Axons v0.16.0, il n'y a plus de couche `site/` : ezjsdev est une application Next.js ordinaire, avec **une seule
-source par sujet**, modifiée sur place (voir `docs/architecture.md` → _Site identity_).
+source par sujet**, modifiée sur place (voir `docs/architecture.md` -> _Site identity_).
 
 | Emplacement                                                                  | Contenu                                                                                         |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`constants/site.ts`](constants/site.ts)                                     | Nom, titres, palette MUI, navigation, collections (dont les pense-bêtes), commentaires, splash. |
 | [`constants/explorer.ts`](constants/explorer.ts), `preview.ts`, `profile.ts` | Arborescence de l'explorateur, panneau d'aperçu, faits du profil et des projets.                |
 | `messages/<locale>.json`                                                     | Tous les textes, dans les six langues (un fichier par langue).                                  |
-| [`i18n/pathnames.ts`](i18n/pathnames.ts)                                     | Routes traduites (À propos, Services, Projets, Contact, pense-bêtes…).                          |
+| [`i18n/pathnames.ts`](i18n/pathnames.ts)                                     | Routes traduites (À propos, Services, Projets, Contact, pense-bêtes...).                        |
 | `app/[locale]/layout.tsx`                                                    | Cadre de page : l'interface IDE (`components/site/ide/SiteShell`).                              |
 | `components/home/Home.tsx`                                                   | Corps de la page d'accueil.                                                                     |
 | `components/ui/Logo.tsx`, `app/icon.svg`                                     | Logo `</>` et favicon.                                                                          |
@@ -151,7 +151,7 @@ En cas de conflit, le résoudre fichier par fichier, volontairement :
 - **identité et contenu d'ezjsdev** (les fichiers du tableau « Où vit le code propre à ezjsdev », les pages, les
   contenus, les tests e2e propres à ezjsdev et ce `README.md`) : garder la version ezjsdev, puis y reporter à la main
   ce que la release ajoute (une nouvelle clé dans chaque `messages/<locale>.json`, une nouvelle constante dans
-  `constants/site.ts`…) ;
+  `constants/site.ts`...) ;
 - **moteur** (tout le reste) : reprendre la version Axons ;
 - `package.json` / `package-lock.json` : reprendre la version **Axons** (dépendances, correctifs de sécurité), puis y
   remettre seulement le `name` et la `version` d'ezjsdev ;
@@ -165,8 +165,8 @@ PR. La PR se merge avec un **merge commit**, jamais en squash : l'historique d'A
 
 ## Versions et tags
 
-Les tags d'ezjsdev suivent leur propre numérotation (`v0.1.0`, `v0.2.0`, `v0.3.0`…) et sont annotés avec la version
-d'Axons utilisée (par exemple « ezjsdev 0.3.0 — basé sur Axons v0.16.0 »). Une version passe par une PR qui met à jour
+Les tags d'ezjsdev suivent leur propre numérotation (`v0.1.0`, `v0.2.0`, `v0.3.0`...) et sont annotés avec la version
+d'Axons utilisée (par exemple « ezjsdev 0.3.0, basé sur Axons v0.16.0 »). Une version passe par une PR qui met à jour
 `package.json`, `package-lock.json` et la ligne de version de ce README ; le tag se pose après son merge, tag par tag : `git push origin vX.Y.Z`. Ne jamais lancer `git push --tags`, qui
 publierait aussi les tags `axons/*` locaux.
 

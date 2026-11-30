@@ -83,7 +83,7 @@ export function ExplorerTree({
                         >
                             <IdeIcon name={node.name.endsWith(".md") ? "md" : "tsx"} size={16} />
                             <span className="ide-tree__name">{node.name}</span>
-                            <span className="ide-sr"> — {node.title}</span>
+                            <span className="ide-sr"> - {node.title}</span>
                         </Link>
                     </li>
                 );

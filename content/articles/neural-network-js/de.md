@@ -21,8 +21,8 @@ Die READMEs und die Kommentare im Code sind auf Französisch. Node.js 18 oder ne
 
 | Tag                      | Datum      | Schritt                                  |
 | ------------------------ | ---------- | ---------------------------------------- |
-| `step-01-first-neuron`   | 8. Januar  | Ein Neuron: y = w·x                      |
-| `step-02-neuron-bias`    | 8. Januar  | Ein Neuron mit Bias: y = w·x + b         |
+| `step-01-first-neuron`   | 8. Januar  | Ein Neuron: y = w * x                    |
+| `step-02-neuron-bias`    | 8. Januar  | Ein Neuron mit Bias: y = w * x + b       |
 | `step-03-neurons`        | 8. Januar  | Ein 1-3-1-Netz und die Rückpropagation   |
 | `step-04-x-squared`      | 14. Januar | Annäherung von x²                        |
 | `step-05-mini-framework` | 16. Januar | Mini-Framework und binäre Klassifikation |
@@ -48,15 +48,15 @@ train(x, yTrue) {
 }
 ```
 
-Nach dem Training (standardmäßig 1000 Durchläufe über die Daten, die „Epochen“) beträgt das Gewicht 3,0000, und das Neuron antwortet 30 auf die Eingabe 10. Drei Skripte begleiten das Neuron und bleiben bis zum Ende: `train` (trainieren und das Modell speichern), `exec` (vorhersagen) und `reset` (mit einem zufälligen Gewicht neu beginnen).
+Nach dem Training (standardmäßig 1000 Durchläufe über die Daten, die "Epochen") beträgt das Gewicht 3,0000, und das Neuron antwortet 30 auf die Eingabe 10. Drei Skripte begleiten das Neuron und bleiben bis zum Ende: `train` (trainieren und das Modell speichern), `exec` (vorhersagen) und `reset` (mit einem zufälligen Gewicht neu beginnen).
 
 [Code von Schritt 1](https://github.com/YoannB/neural-network-js/tree/step-01-first-neuron)
 
 ## Schritt 2: der Bias
 
-Ein einzelnes Gewicht stellt nur Geraden durch den Ursprung dar. Das Neuron erhält deshalb einen Bias `b`: `y = w·x + b`. Der Bias hat seinen eigenen Gradienten (`2 × Fehler`) und wird zusammen mit dem Gewicht korrigiert. Mit denselben Daten findet das Training `w = 3` und `b = 0`.
+Ein einzelnes Gewicht stellt nur Geraden durch den Ursprung dar. Das Neuron erhält deshalb einen Bias `b`: `y = w * x + b`. Der Bias hat seinen eigenen Gradienten (`2 × Fehler`) und wird zusammen mit dem Gewicht korrigiert. Mit denselben Daten findet das Training `w = 3` und `b = 0`.
 
-[Code von Schritt 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
+[Code von Schritt 2](https://github.com/YoannB/neural-network-js/tree/step-02-neuron-bias) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-01-first-neuron...step-02-neuron-bias)
 
 ## Schritt 3: mehrere Neuronen
 
@@ -73,7 +73,7 @@ this.hidden.backward(
 
 Die Daten bleiben `y = 3x`, ein Problem, das schon ein einzelnes Neuron löste. Es geht in diesem Schritt um die Mechanik, auf der alles Weitere aufbaut.
 
-[Code von Schritt 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
+[Code von Schritt 3](https://github.com/YoannB/neural-network-js/tree/step-03-neurons) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-02-neuron-bias...step-03-neurons)
 
 ## Schritt 4: x²
 
@@ -87,7 +87,7 @@ Eine Gerade reicht nicht mehr: Das Netz soll `y = x²` auf dem Intervall [0, 5] 
 
 Mit dem mitgelieferten Modell antwortet das Netz zum Beispiel 6,25 auf 2,5 und 25,08 auf 5.
 
-[Code von Schritt 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
+[Code von Schritt 4](https://github.com/YoannB/neural-network-js/tree/step-04-x-squared) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-03-neurons...step-04-x-squared)
 
 ## Schritt 5: ein Mini-Framework
 
@@ -101,7 +101,7 @@ Drei Datensätze sind dabei:
 
 Die beiden letzten sind binäre Klassifikationsprobleme: Der Ausgang läuft durch eine Sigmoidfunktion, die einen Wert zwischen 0 und 1 liefert, und der Fehler wird mit der binären Kreuzentropie gemessen. Die Art der Aufgabe wird im Modell gespeichert.
 
-[Code von Schritt 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
+[Code von Schritt 5](https://github.com/YoannB/neural-network-js/tree/step-05-mini-framework) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-04-x-squared...step-05-mini-framework)
 
 ## Schritt 6: Bilder
 
@@ -109,7 +109,7 @@ Dasselbe Framework klassifiziert jetzt Fotos. Der Datensatz `images` liest JPEG-
 
 Bei 100 Orangenfotos klassifiziert das Netz alle Trainingsbilder richtig. Das README sagt es deutlich: Diese Genauigkeit wird auf den gelernten Bildern gemessen, nicht auf neuen. Bei drei Fotos außerhalb des Trainings liefert der Ausgang 0,99 für eine Orange, 0,77 für eine Clementine und 0,08 für eine Aprikose.
 
-[Code von Schritt 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
+[Code von Schritt 6](https://github.com/YoannB/neural-network-js/tree/step-06-images) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-05-mini-framework...step-06-images)
 
 ## Schritt 7: die Optimierer
 
@@ -122,7 +122,7 @@ Das README vergleicht die drei Verfahren an XOR, über 2000 Epochen und mit ders
 
 Der Schritt räumt auch das Projekt auf: Jeder Datensatz hat sein eigenes Modell in `models/<name>.json`, das Speichern läuft über `Network.toJSON()`, und ein Datensatz `linear` (y = 2x − 1) kommt hinzu.
 
-[Code von Schritt 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
+[Code von Schritt 7](https://github.com/YoannB/neural-network-js/tree/step-07-optimizers) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-06-images...step-07-optimizers)
 
 ## Schritt 8: mehrere Klassen
 
@@ -130,7 +130,7 @@ Letzter Schritt: Das Netz kann mehrere Ausgänge haben und eine Klasse unter meh
 
 Das Beispiel ist Schere, Stein, Papier: Für jeden Zug soll das Netz den Zug nennen, der ihn schlägt. Das Problem ist absichtlich klein; es dient dazu, die Mechanik mit mehreren Ausgängen zu prüfen.
 
-[Code von Schritt 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) · [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
+[Code von Schritt 8](https://github.com/YoannB/neural-network-js/tree/step-08-multiclass) | [was sich ändert](https://github.com/YoannB/neural-network-js/compare/step-07-optimizers...step-08-multiclass)
 
 ## Was das Projekt nicht ist
 

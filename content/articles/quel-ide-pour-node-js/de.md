@@ -7,7 +7,7 @@ description: "Welche IDE sollte man wählen, um eine Node.JS-Anwendung zu entwic
 
 ## Eclipse:
 
-Um einfacher mit Node.JS zu arbeiten, kann man das Plugin „NodeClipse“ installieren, das [hier][1] erhältlich ist.
+Um einfacher mit Node.JS zu arbeiten, kann man das Plugin "NodeClipse" installieren, das [hier][1] erhältlich ist.
 
 ## Netbeans:
 

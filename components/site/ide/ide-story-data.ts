@@ -52,7 +52,7 @@ export const storyTree: TreeNode[] = [
                 id: "home",
                 label: "Home",
                 defaultOpen: true,
-                children: [page("home/page", "Home", "/", "ezjsdev — Full-stack developer", "Home page.")],
+                children: [page("home/page", "Home", "/", "ezjsdev - Full-stack developer", "Home page.")],
             },
             {
                 kind: "folder",

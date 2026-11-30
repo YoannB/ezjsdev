@@ -8,7 +8,7 @@
         "cookies": "Cookies",
         "github": "GitHub",
         "menu": "Menu",
-        "tagline": "Sites e aplicações web — React, TypeScript, Node.js",
+        "tagline": "Sites e aplicações web: React, TypeScript, Node.js",
         "reminders": "Lembretes",
         "about": "Sobre mim",
         "services": "Serviços",
@@ -66,7 +66,7 @@
         "successPrefix": "Resposta da IA: "
     },
     "common": {
-        "loading": "Carregamento…",
+        "loading": "Carregamento...",
         "close": "Fechar",
         "newTab": "(novo separador)"
     },
@@ -82,7 +82,7 @@
                 {
                     "heading": "Editor do site",
                     "body": [
-                        "O presente website é editado por {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} – Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}. Empresa individual sem capital social; atividade declarada em {declaredDate}.",
+                        "O presente website é editado por {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} - Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}. Empresa individual sem capital social; atividade declarada em {declaredDate}.",
                         "Diretor da publicação: {publicationDirector}. Contacto: {contactEmail}."
                     ]
                 },
@@ -129,7 +129,7 @@
                 {
                     "heading": "Responsável pelo tratamento",
                     "body": [
-                        "O responsável pelo tratamento é {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} – Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}.",
+                        "O responsável pelo tratamento é {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} - Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}.",
                         "Contacto: {contactEmail}. Para qualquer questão relativa à proteção de dados, pode utilizar este endereço de e-mail."
                     ]
                 },
@@ -289,7 +289,7 @@
                             "when": ["consent"]
                         },
                         {
-                            "text": "Até dar o seu acordo, apenas são depositados cookies estritamente necessários. A sua escolha é recordada e pode ser alterada a qualquer momento através da ligação “Cookies” no rodapé.",
+                            "text": "Até dar o seu acordo, apenas são depositados cookies estritamente necessários. A sua escolha é recordada e pode ser alterada a qualquer momento através da ligação \"Cookies\" no rodapé.",
                             "when": ["consent"]
                         }
                     ]
@@ -311,7 +311,7 @@
                     "heading": "As suas escolhas",
                     "body": [
                         {
-                            "text": "Pode aceitar ou recusar cookies não essenciais a qualquer momento através do banner ou da página “Cookies”.",
+                            "text": "Pode aceitar ou recusar cookies não essenciais a qualquer momento através do banner ou da página \"Cookies\".",
                             "when": ["consent"]
                         },
                         "Pode também configurar o seu browser para bloquear ou eliminar cookies; algumas funcionalidades do site poderão então não funcionar corretamente."
@@ -459,7 +459,7 @@
     },
     "meta": {
         "home": {
-            "title": "ezjsdev — Programador full-stack React, TypeScript, Node.js em Nantes",
+            "title": "ezjsdev - Programador full-stack React, TypeScript, Node.js em Nantes",
             "description": "Yoann Barbier, programador full-stack independente em Nantes (França): sites e aplicações web com React, TypeScript e Node.js, desenvolvidos com IA, mantendo o controlo da qualidade."
         }
     },
@@ -474,7 +474,7 @@
         "policy": "Política de privacidade do Disqus",
         "show": "Mostrar os comentários",
         "always": "Mostrar sempre os comentários",
-        "loading": "A carregar os comentários…"
+        "loading": "A carregar os comentários..."
     },
     "ide": {
         "skip": "Ir para o conteúdo",
@@ -525,8 +525,8 @@
         }
     },
     "siteHome": {
-        "kicker": "Yoann Barbier · Nantes, França",
-        "title": "Programador full-stack — React, TypeScript, Node.js",
+        "kicker": "Yoann Barbier, Nantes, França",
+        "title": "Programador full-stack: React, TypeScript, Node.js",
         "lead": "Programador full-stack independente em Nantes, crio e faço evoluir sites e aplicações web em JavaScript e TypeScript, hoje com a ajuda da IA. Dou atenção à qualidade do código, aos testes e à solidez do que entrego.",
         "approachTitle": "A minha forma de trabalhar",
         "approach": [
@@ -544,7 +544,7 @@
     },
     "demo": {
         "trigger": "Gerar um site",
-        "running": "Demonstração em curso…",
+        "running": "Demonstração em curso...",
         "replay": "Repetir a demonstração",
         "replayShort": "Repetir",
         "note": "Demonstração simulada no terminal: nenhum site é realmente gerado nem publicado.",
