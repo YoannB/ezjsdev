@@ -132,14 +132,10 @@ git remote add upstream https://github.com/YoannB/axons.git
 git config remote.upstream.tagOpt --no-tags
 ```
 
-```bash
-git config --add remote.upstream.fetch "+refs/tags/*:refs/tags/axons/*"
-```
-
-Mise à jour, sur une branche dédiée :
+Mise à jour, sur une branche dédiée, en ne récupérant que le tag voulu, rangé sous `axons/` :
 
 ```bash
-git fetch upstream
+git fetch --no-tags upstream "refs/tags/vX.Y.Z:refs/tags/axons/vX.Y.Z"
 ```
 
 ```bash
