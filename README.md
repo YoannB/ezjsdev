@@ -33,7 +33,7 @@ dans [`mockups/`](mockups/). Le site en ligne fait référence.
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, Material UI 9 derrière une API neutre, `next-intl` 4,
 Vitest, Playwright, Storybook 10, Netlify.
 
-**Version : ezjsdev 0.4.1, basé sur Axons [v0.17.0](https://github.com/YoannB/axons/tree/v0.17.0).**
+**Version : ezjsdev 0.4.1, basé sur Axons [v0.19.0](https://github.com/YoannB/axons/tree/v0.19.0).**
 
 ezjsdev est construit sur le boilerplate [Axons](https://github.com/YoannB/axons) : l'architecture, les conventions et
 la documentation technique viennent de là. `AGENTS.md` et `docs/` sont la documentation (en anglais) du moteur pour
@@ -75,6 +75,7 @@ Référence complète et commentée : [`.env.example`](.env.example). Valeurs d'
 | `NEXT_PUBLIC_SITE_URL`         | URL publique du site (canonical, hreflang, sitemap).                                                        |
 | `NEXT_PUBLIC_AI_DAILY_LIMIT`   | `0` : ezjsdev ne fait aucun appel IA.                                                                       |
 | `OPENROUTER_API_KEY`           | **Ne pas définir** (IA coupée).                                                                             |
+| `OPENROUTER_BASE_URL`          | **Ne jamais définir** : réservé aux tests e2e (faux OpenRouter lancé par `playwright.config.ts`).           |
 | `NEXT_PUBLIC_ADS_ENABLED`      | `false`.                                                                                                    |
 | `NEXT_PUBLIC_GTM_ID`           | Vide : pas de mesure d'audience (le bandeau cookies n'apparaît que si les commentaires sont actifs).        |
 | `NEXT_PUBLIC_DISQUS_SHORTNAME` | Shortname Disqus ; vide = commentaires désactivés. Seules les entrées non archivées en affichent.           |
@@ -132,14 +133,10 @@ git remote add upstream https://github.com/YoannB/axons.git
 git config remote.upstream.tagOpt --no-tags
 ```
 
-```bash
-git config --add remote.upstream.fetch "+refs/tags/*:refs/tags/axons/*"
-```
-
-Mise à jour, sur une branche dédiée :
+Mise à jour, sur une branche dédiée, en ne récupérant que le tag voulu, rangé sous `axons/` :
 
 ```bash
-git fetch upstream
+git fetch --no-tags upstream "refs/tags/vX.Y.Z:refs/tags/axons/vX.Y.Z"
 ```
 
 ```bash

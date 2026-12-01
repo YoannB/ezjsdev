@@ -21,7 +21,7 @@
     },
     "showcase": {
         "bcHome": "Accueil",
-        "copyLabel": "Copier dans le presse‑papier",
+        "copyLabel": "Copier dans le presse-papier",
         "copyCopied": "Copié !",
         "langLabel": "Sélecteur de langue",
         "resetDone": "Limiteur réinitialisé.",
@@ -58,11 +58,12 @@
     "errors": {
         "rate": "Limite quotidienne atteinte. Réessayez demain.",
         "busy": "Trop de demandes en peu de temps. Réessayez dans une minute.",
-        "timeout": "L'IA met trop de temps à répondre (45 s). Merci de réessayer.",
+        "timeout": "L'IA met trop de temps à répondre (30 s). Merci de réessayer.",
         "provider": "Le fournisseur IA est momentanément indisponible. Réessayez dans quelques instants.",
         "invalid": "Requête invalide.",
         "generic": "La génération IA a échoué. Réessayez.",
         "empty": "L'IA n'a renvoyé aucun texte. Merci de réessayer.",
+        "unusable": "La réponse de l'IA est inutilisable. Réessayez, cet essai n'a pas été décompté.",
         "successPrefix": "Réponse de l'IA : "
     },
     "common": {
