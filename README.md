@@ -33,7 +33,7 @@ dans [`mockups/`](mockups/). Le site en ligne fait référence.
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, Material UI 9 derrière une API neutre, `next-intl` 4,
 Vitest, Playwright, Storybook 10, Netlify.
 
-**Version : ezjsdev 0.4.1, basé sur Axons [v0.19.0](https://github.com/YoannB/axons/tree/v0.19.0).**
+**Version : ezjsdev 0.4.1, basé sur Axons [v0.19.1](https://github.com/YoannB/axons/tree/v0.19.1).**
 
 ezjsdev est construit sur le boilerplate [Axons](https://github.com/YoannB/axons) : l'architecture, les conventions et
 la documentation technique viennent de là. `AGENTS.md` et `docs/` sont la documentation (en anglais) du moteur pour
