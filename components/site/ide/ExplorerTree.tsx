@@ -5,8 +5,8 @@ import { useState, type CSSProperties, type KeyboardEvent, type ReactNode } from
 import { IdeIcon } from "./IdeIcon";
 import { treeKey, type TreeFile, type TreeFolder, type TreeNode, type VisibleNode } from "./tree-model";
 
-// WAI-ARIA "navigation treeview" (APG): folders are treeitems with aria-expanded and a group of
-// children, named by their label only (aria-labelledby, not the whole subtree); files are REAL links (<a href> with role="treeitem"), so crawlers, middle-click and
+// WAI-ARIA "navigation treeview" (APG): a folder's treeitem is its row (aria-expanded, named by its
+// visible label), owning the sibling group of its children (aria-owns); files are REAL links (<a href> with role="treeitem"), so crawlers, middle-click and
 // "open in a new tab" keep working. Roving tabindex: one treeitem is in the tab order (the focused
 // one, else the current file, else the first); arrows move the focus (tree-model.ts → treeKey).
 // The site's pages also stay reachable through ordinary links (status bar, HTML sitemap page).
@@ -89,34 +89,32 @@ export function ExplorerTree({
                 );
             }
             const open = expanded(node);
+            const groupId = `${domId(node.id)}-group`;
+            // The treeitem is the folder's ROW only (name = its visible label, axe
+            // label-content-name-mismatch): the group of children is its sibling, owned through
+            // aria-owns, so the subtree's text is not inside the folder's accessible name.
             return (
-                <li
-                    key={node.id}
-                    id={domId(node.id)}
-                    role="treeitem"
-                    aria-labelledby={`${domId(node.id)}-label`}
-                    aria-level={level}
-                    aria-expanded={open}
-                    aria-selected={false}
-                    tabIndex={node.id === tabStop ? 0 : -1}
-                    className="ide-tree__folder"
-                    onFocus={(e) => {
-                        if (e.target === e.currentTarget) setFocusId(node.id);
-                    }}
-                    onKeyDown={(e) => {
-                        if (e.target !== e.currentTarget) return;
-                        if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            onToggle(node.id, !open);
-                            return;
-                        }
-                        onKeyDown(e, node);
-                    }}
-                >
-                    {/* The row is clickable with the mouse; keyboard users act on the treeitem itself. */}
+                <li key={node.id} role="none" className="ide-tree__folder">
+                    {/* Mouse users click the row; keyboard users act on the same treeitem (Enter, Space). */}
                     <span
+                        id={domId(node.id)}
+                        role="treeitem"
+                        aria-level={level}
+                        aria-expanded={open}
+                        aria-selected={false}
+                        aria-owns={groupId}
+                        tabIndex={node.id === tabStop ? 0 : -1}
                         className="ide-tree__item ide-tree__row"
                         style={{ "--ide-depth": level } as CSSProperties}
+                        onFocus={() => setFocusId(node.id)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                onToggle(node.id, !open);
+                                return;
+                            }
+                            onKeyDown(e, node);
+                        }}
                         onClick={() => {
                             onToggle(node.id, !open);
                             setFocusId(node.id);
@@ -124,11 +122,9 @@ export function ExplorerTree({
                     >
                         <IdeIcon name="chevron" size={14} className={cn("ide-tree__chevron", open && "is-open")} />
                         <IdeIcon name={open ? "folderOpen" : "folder"} size={16} />
-                        <span id={`${domId(node.id)}-label`} className="ide-tree__name">
-                            {node.label}
-                        </span>
+                        <span className="ide-tree__name">{node.label}</span>
                     </span>
-                    <ul role="group" className={cn("ide-tree__group", !open && "is-collapsed")}>
+                    <ul id={groupId} role="group" className={cn("ide-tree__group", !open && "is-collapsed")}>
                         {renderNodes(node.children, level + 1)}
                     </ul>
                 </li>
