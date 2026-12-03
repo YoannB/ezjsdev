@@ -13,7 +13,10 @@
         "about": "Über mich",
         "services": "Leistungen",
         "projects": "Projekte",
-        "contact": "Kontakt"
+        "contact": "Kontakt",
+        "mainLabel": "Hauptmenü",
+        "footerLabel": "Fußzeile",
+        "breadcrumbLabel": "Brotkrumen"
     },
     "hero": {
         "limitSuffix": "Begrenzt: {count} KI-Aufrufe / Tag",
@@ -48,7 +51,8 @@
             "analytics": "Reichweitenmessung",
             "ads": "Werbung",
             "comments": "Kommentare (Disqus, Drittanbieterdienst)"
-        }
+        },
+        "label": "Cookie-Einwilligung"
     },
     "theme": {
         "light": "Hell",
@@ -69,7 +73,9 @@
     "common": {
         "loading": "Laden...",
         "close": "Schließen",
-        "newTab": "(neuer Tab)"
+        "newTab": "(neuer Tab)",
+        "skipToContent": "Zum Inhalt springen",
+        "notifications": "Benachrichtigungen"
     },
     "pages": {
         "sitemap": {
@@ -478,7 +484,6 @@
         "loading": "Kommentare werden geladen..."
     },
     "ide": {
-        "skip": "Zum Inhalt springen",
         "explorer": "Explorer",
         "files": "Dateien der Website",
         "openExplorer": "Explorer öffnen",

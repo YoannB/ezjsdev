@@ -13,7 +13,10 @@
         "about": "Chi sono",
         "services": "Servizi",
         "projects": "Progetti",
-        "contact": "Contatti"
+        "contact": "Contatti",
+        "mainLabel": "Principale",
+        "footerLabel": "Piè di pagina",
+        "breadcrumbLabel": "Percorso di navigazione"
     },
     "hero": {
         "limitSuffix": "Limitato: {count} chiamate IA / giorno",
@@ -48,7 +51,8 @@
             "analytics": "Misurazione del pubblico",
             "ads": "Pubblicità",
             "comments": "Commenti (Disqus, servizio di terze parti)"
-        }
+        },
+        "label": "Consenso ai cookie"
     },
     "theme": {
         "light": "Chiaro",
@@ -69,7 +73,9 @@
     "common": {
         "loading": "Caricamento...",
         "close": "Chiudi",
-        "newTab": "(nuova scheda)"
+        "newTab": "(nuova scheda)",
+        "skipToContent": "Vai al contenuto",
+        "notifications": "Notifiche"
     },
     "pages": {
         "sitemap": {
@@ -478,7 +484,6 @@
         "loading": "Caricamento dei commenti..."
     },
     "ide": {
-        "skip": "Vai al contenuto",
         "explorer": "Esplora risorse",
         "files": "File del sito",
         "openExplorer": "Apri l'esplora risorse",

@@ -18,7 +18,8 @@ async function ready(page: Page) {
 
 const tree = (page: Page) => page.getByRole("tree", { name: "Fichiers du site" });
 const folder = (page: Page, name: string) => tree(page).getByRole("treeitem", { name, exact: true });
-const folderRow = (page: Page, name: string) => folder(page, name).locator(":scope > .ide-tree__row");
+// A folder's treeitem IS its clickable row (ExplorerTree: the group of children is a sibling).
+const folderRow = folder;
 const fileItem = (page: Page, name: RegExp) => tree(page).getByRole("treeitem", { name });
 const tabs = (page: Page) => page.getByRole("navigation", { name: "Fichiers ouverts" });
 const activeTab = (page: Page) => tabs(page).locator('[aria-current="page"]');

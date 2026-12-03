@@ -13,7 +13,10 @@
         "about": "About",
         "services": "Services",
         "projects": "Projects",
-        "contact": "Contact"
+        "contact": "Contact",
+        "mainLabel": "Main",
+        "footerLabel": "Footer",
+        "breadcrumbLabel": "Breadcrumb"
     },
     "hero": {
         "limitSuffix": "Limited: {count} AI calls / day",
@@ -48,7 +51,8 @@
             "analytics": "Audience measurement",
             "ads": "Advertising",
             "comments": "Comments (Disqus, a third-party service)"
-        }
+        },
+        "label": "Cookie consent"
     },
     "theme": {
         "light": "Light",
@@ -69,7 +73,9 @@
     "common": {
         "loading": "Loading...",
         "close": "Close",
-        "newTab": "(new tab)"
+        "newTab": "(new tab)",
+        "skipToContent": "Skip to content",
+        "notifications": "Notifications"
     },
     "pages": {
         "sitemap": {
@@ -478,7 +484,6 @@
         "loading": "Loading comments..."
     },
     "ide": {
-        "skip": "Skip to content",
         "explorer": "Explorer",
         "files": "Site files",
         "openExplorer": "Open the explorer",

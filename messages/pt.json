@@ -13,7 +13,10 @@
         "about": "Sobre mim",
         "services": "Serviços",
         "projects": "Projetos",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "mainLabel": "Principal",
+        "footerLabel": "Rodapé",
+        "breadcrumbLabel": "Percurso de navegação"
     },
     "hero": {
         "limitSuffix": "Limitado: {count} chamadas de IA / dia",
@@ -48,7 +51,8 @@
             "analytics": "Medição de audiência",
             "ads": "Publicidade",
             "comments": "Comentários (Disqus, serviço de terceiros)"
-        }
+        },
+        "label": "Consentimento de cookies"
     },
     "theme": {
         "light": "Claro",
@@ -69,7 +73,9 @@
     "common": {
         "loading": "Carregamento...",
         "close": "Fechar",
-        "newTab": "(novo separador)"
+        "newTab": "(novo separador)",
+        "skipToContent": "Ir para o conteúdo",
+        "notifications": "Notificações"
     },
     "pages": {
         "sitemap": {
@@ -478,7 +484,6 @@
         "loading": "A carregar os comentários..."
     },
     "ide": {
-        "skip": "Ir para o conteúdo",
         "explorer": "Explorador",
         "files": "Ficheiros do site",
         "openExplorer": "Abrir o explorador",
