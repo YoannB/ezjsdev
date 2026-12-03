@@ -484,7 +484,6 @@
         "loading": "Chargement des commentaires..."
     },
     "ide": {
-        "skip": "Aller au contenu",
         "explorer": "Explorateur",
         "files": "Fichiers du site",
         "openExplorer": "Ouvrir l'explorateur",

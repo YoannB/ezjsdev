@@ -162,9 +162,6 @@ export function IdeShell({ tree, siteUrl, children }: { tree: TreeNode[]; siteUr
                 data-terminal={terminal}
                 data-demo={demo.status}
             >
-                <a className="ide-skip" href="#main">
-                    {t("skip")}
-                </a>
                 <header className="ide-titlebar">
                     <button
                         ref={burgerRef}

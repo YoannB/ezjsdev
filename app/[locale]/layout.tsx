@@ -7,9 +7,12 @@ import { routing } from "@/i18n/routing";
 import { pickMessages, type Messages } from "@/lib/client-messages";
 import { AppProviders } from "@/providers/AppProviders";
 import { hasLocale } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+
+// Target of the skip link: the id of the IDE editor <main> (components/site/ide/IdeShell.tsx).
+const MAIN_ID = "main";
 
 // Segment layout: validates the locale, loads messages, sets up the providers and the chrome.
 // The page FRAME is ezjsdev's IDE shell (components/site/ide/SiteShell: title bar, explorer, tabs,
@@ -31,9 +34,16 @@ export default async function LocaleLayout({
     // Client Components only get the namespaces they read (i18n/client-messages.ts); Server
     // Components keep the full catalogue through getTranslations.
     const messages = pickMessages((await getMessages({ locale })) as Messages, CLIENT_MESSAGES);
+    const t = await getTranslations({ locale, namespace: "common" });
 
     return (
         <AppProviders locale={locale} messages={messages} initialThemeMode="system" initialConsent={null}>
+            {/* Skip link: the FIRST focusable element of every page, visually hidden until focused
+          (styles/a11y.css). A plain <a> (no client routing): the browser moves focus to the target,
+          the IDE editor <main id="main" tabIndex={-1}> (components/site/ide/IdeShell.tsx). */}
+            <a href={`#${MAIN_ID}`} className="skip-link">
+                {t("skipToContent")}
+            </a>
             <SiteShell locale={locale}>{children}</SiteShell>
             <CookieBanner />
             <GtmScript />
