@@ -5,7 +5,7 @@
             "url": [
                 "http://localhost:3000/",
                 "http://localhost:3000/articles",
-                "http://localhost:3000/articles/architecture-tour",
+                "http://localhost:3000/articles/neural-network-in-javascript-step-by-step",
                 "http://localhost:3000/lighthouse-404-check"
             ],
             "numberOfRuns": 3,
