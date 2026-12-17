@@ -17,7 +17,8 @@ const MAIN_ID = "main";
 // Segment layout: validates the locale, loads messages, sets up the providers and the chrome.
 // The page FRAME is ezjsdev's IDE shell (components/site/ide/SiteShell: title bar, explorer, tabs,
 // the editor = <main>, preview, terminal, status bar) in place of Header / <main> / Footer.
-// <html>/<body> and the beforeInteractive script live in app/layout.tsx (root).
+// <html>/<body> and the inline boot script live in app/layout.tsx (root). No SiteBackground: the
+// IDE frame fills the viewport (PAGE_WIDTH "default", SITE_BACKGROUND null).
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
 }
