@@ -70,21 +70,17 @@ test.describe("Site configuration", () => {
         await expect(page.locator(".ad-slot")).toHaveCount(0);
     });
 
-    test("the default layout reserves no ad space and keeps the ~912px column", async ({ page }) => {
-        // CI sets no NEXT_PUBLIC_ADVERTISING_LAYOUT and Axons ships PAGE_WIDTH "default": no rail
-        // grid, the content is a single .container as wide as the rails layout's center column,
-        // centered (docs/seo-layout.md → Container & rails discipline).
-        test.skip(!process.env.CI, "a local .env.local may turn the advertising layout on");
+    test("no ad space: no rail, no page shell, the IDE frame spans the whole viewport", async ({ page }) => {
+        // ezjsdev is a full-page IDE application: it never goes through PageShell (no rail grid,
+        // no ~912px column), whatever PAGE_WIDTH says; CI sets no NEXT_PUBLIC_ADVERTISING_LAYOUT.
         await page.setViewportSize({ width: 1600, height: 900 });
         await page.goto("/");
         await hydrated(page);
-        await expect(page.locator(".page-shell, .page-shell__rail")).toHaveCount(0);
-        const column = page.locator("main > .container.page-shell--default");
-        await expect(column).toHaveCount(1);
-        const box = await column.boundingBox();
+        await expect(page.locator(".page-shell, .page-shell__rail, .ad-slot")).toHaveCount(0);
+        const box = await page.locator(".ide").boundingBox();
         expect(box).not.toBeNull();
-        expect(Math.abs(box!.width - 912)).toBeLessThanOrEqual(2);
-        expect(Math.abs(box!.x + box!.width / 2 - 800)).toBeLessThanOrEqual(10);
+        expect(box!.x).toBe(0);
+        expect(box!.width).toBe(1600);
     });
 
     test("the body keeps the --bg-0 token over MUI CssBaseline, in both themes", async ({ page }) => {

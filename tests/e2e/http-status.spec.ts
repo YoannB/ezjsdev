@@ -37,7 +37,7 @@ test.describe("HTTP status", () => {
 
         test("a valid listing page and article answer 200", async ({ request }) => {
             expect((await request.get(pagePath("fr", "/articles/page/[n]", 2))).status()).toBe(200);
-            expect((await request.get("/fr/articles/visite-de-l-architecture")).status()).toBe(200);
+            expect((await request.get("/fr/articles/reseau-de-neurones-en-javascript-pas-a-pas")).status()).toBe(200);
         });
 
         test("/fr/articles/page/1 is a 308 to the listing", async ({ request }) => {

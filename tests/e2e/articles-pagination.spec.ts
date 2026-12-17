@@ -3,16 +3,19 @@ import { ARTICLES_ENABLED } from "../../constants/site";
 import { blockDisqus } from "./support/disqus";
 import { acceptCookiesButton, cookieBanner, languageButton, languageOption } from "./support/home";
 import { lp } from "./support/locale-path";
+import { E2E_PAGE_SIZE } from "./support/pagination";
 import { localized, pagePath } from "./support/pathnames";
 
-// Listing pagination (docs/articles.md → Pagination). The E2E server lists 1 entry per page
-// (COLLECTION_PAGE_SIZE, tests/e2e/support/pagination.ts), so the 2 demo articles make a 2-page
-// listing: page 1 = "Écrire un article dans Axons", page 2 = "L'architecture d'Axons en cinq minutes".
+// Listing pagination (docs/articles.md → Pagination). The E2E server lists E2E_PAGE_SIZE (10) entries
+// per page (COLLECTION_PAGE_SIZE, tests/e2e/support/pagination.ts), so the 16 ezjsdev articles make a
+// 2-page listing: page 1 starts with the neural network article, page 2 holds the 6 oldest, from
+// "Blog pour GitHub" (2014-05-25). The deployed site lists everything on one page (pageSize 1000).
 
 const LIST = localized("fr", "/articles");
 const PAGE_2 = pagePath("fr", "/articles/page/[n]", 2);
-const NEWEST = "Écrire un article dans Axons";
-const OLDER = "L'architecture d'Axons en cinq minutes";
+const TOTAL = 16;
+const NEWEST = "Un réseau de neurones en JavaScript, pas à pas";
+const OLDER = "Blog pour GitHub";
 
 async function ready(page: Page) {
     await expect(page.locator("#app-splash")).toHaveClass(/is-leaving/);
@@ -34,7 +37,8 @@ test.describe("Articles pagination", () => {
     test("page 1 links to page 2 (rel=next), page 2 back to page 1 (rel=prev)", async ({ page }) => {
         await page.goto(LIST);
         await ready(page);
-        await expect(titles(page)).toHaveText([NEWEST]);
+        await expect(titles(page)).toHaveCount(E2E_PAGE_SIZE);
+        await expect(titles(page).first()).toHaveText(NEWEST);
         await expect(page.locator('a[rel="prev"]')).toHaveCount(0);
         await expect(page.locator('a[rel="next"]')).toHaveAttribute("href", PAGE_2);
         await expect(page.locator(".feed-pager__status")).toHaveText("Page 1 sur 2");
@@ -42,7 +46,8 @@ test.describe("Articles pagination", () => {
         await page.goto(PAGE_2);
         await ready(page);
         await expect(page.getByRole("heading", { level: 1, name: "Articles - page 2" })).toBeVisible();
-        await expect(titles(page)).toHaveText([OLDER]);
+        await expect(titles(page)).toHaveCount(TOTAL - E2E_PAGE_SIZE);
+        await expect(titles(page).first()).toHaveText(OLDER);
         await expect(page.locator('a[rel="next"]')).toHaveCount(0);
         await expect(page.locator('a[rel="prev"]')).toHaveAttribute("href", LIST);
         await expect(page.locator(".feed-pager__status")).toHaveText("Page 2 sur 2");
@@ -87,20 +92,22 @@ test.describe("Articles pagination", () => {
         await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
         await more(page).click();
 
-        await expect(titles(page)).toHaveText([NEWEST, OLDER]);
+        await expect(titles(page)).toHaveCount(TOTAL);
+        await expect(titles(page).first()).toHaveText(NEWEST);
+        await expect(titles(page).nth(E2E_PAGE_SIZE)).toHaveText(OLDER);
         await expect(page).toHaveURL(new RegExp(`${PAGE_2}$`));
         expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
-        await expect(titles(page).nth(1).getByRole("link")).toBeFocused();
+        await expect(titles(page).nth(E2E_PAGE_SIZE).getByRole("link")).toBeFocused();
         await expect(page.getByRole("status").filter({ hasText: "page 2 sur 2" })).toHaveText(
-            "1 élément ajouté, page 2 sur 2. Fin de la liste.",
+            `${TOTAL - E2E_PAGE_SIZE} éléments ajoutés, page 2 sur 2. Fin de la liste.`,
         );
         // Last page reached: no more "load more", the status follows.
         await expect(more(page)).toHaveCount(0);
         await expect(page.locator(".feed-pager__status")).toHaveText("Page 2 sur 2");
 
         // An appended card is a plain link: it opens the entry (full navigation).
-        await titles(page).nth(1).getByRole("link").click();
-        await expect(page).toHaveURL(/\/fr\/articles\/visite-de-l-architecture$/);
+        await titles(page).nth(E2E_PAGE_SIZE).getByRole("link").click();
+        await expect(page).toHaveURL(/\/fr\/articles\/blog-pour-github$/);
     });
 
     test("language switch keeps the page number, also after a load more", async ({ page }) => {
@@ -126,7 +133,7 @@ test.describe("Articles pagination", () => {
         // No splash without JS: the link is clickable at once.
         await more(page).click();
         await expect(page).toHaveURL(new RegExp(`${PAGE_2}$`));
-        await expect(titles(page)).toHaveText([OLDER]);
+        await expect(titles(page).first()).toHaveText(OLDER);
         await context.close();
     });
 

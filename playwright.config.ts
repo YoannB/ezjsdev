@@ -41,7 +41,7 @@ export default defineConfig({
             url: "http://localhost:3000",
             reuseExistingServer: !process.env.CI,
             timeout: 120_000,
-            // COLLECTION_PAGE_SIZE (tests only): a 2-page article listing out of the 2 demo articles.
+            // COLLECTION_PAGE_SIZE (tests only): a 2-page article listing out of the 16 articles.
             env: {
                 OPENROUTER_BASE_URL: `http://127.0.0.1:${MOCK_OPENROUTER_PORT}/api/v1`,
                 COLLECTION_PAGE_SIZE: String(E2E_PAGE_SIZE),

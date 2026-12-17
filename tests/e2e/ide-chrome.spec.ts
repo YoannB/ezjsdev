@@ -183,20 +183,23 @@ test.describe("IDE chrome — pre-hydration splash", () => {
         expect(band.iterations).toBe("infinite");
     });
 
-    test.describe("before hydration (JS disabled: the splash stays on screen)", () => {
-        test.use({ javaScriptEnabled: false });
-
+    // Since Axons v0.22.0 there is no splash without JavaScript: hydration is held instead (the Next JS
+    // chunks are aborted), so the inline boot script shows the splash until its SPLASH.maxMs safety
+    // net (3000 ms). The band only moves during the first 35% of its 4.5 s period (~1.6 s), so the
+    // samples start at DOMContentLoaded and fit inside that first sweep.
+    test.describe("before hydration (Next chunks blocked: the splash stays on screen)", () => {
         test("only the sweep band moves; the three strokes keep their place", async ({ page }) => {
-            await page.goto("/fr");
+            await page.route(/\/_next\/static\/chunks\/.*\.js(\?|$)/, (route) => route.abort());
+            await page.goto("/fr", { waitUntil: "domcontentloaded" });
             await expect(page.locator("#app-splash svg.splash-logo")).toBeVisible();
             const before = await glyphGeometry(page, ".splash-logo");
             expect(before).toHaveLength(3);
             expect(before.every((g) => g.endsWith("|none|none|0px"))).toBe(true);
             const seen = new Set<string>();
-            for (let i = 0; i < 12; i++) {
+            for (let i = 0; i < 10; i++) {
                 seen.add((await sheen(page, ".splash-logo")).transform);
                 expect(await glyphGeometry(page, ".splash-logo")).toEqual(before);
-                await page.waitForTimeout(150);
+                await page.waitForTimeout(80);
             }
             expect(seen.size).toBeGreaterThan(1);
         });

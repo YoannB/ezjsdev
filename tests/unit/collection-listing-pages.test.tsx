@@ -57,10 +57,13 @@ vi.mock("@/lib/articles/source", () => ({
     collectionToday: async () => "2026-11-18",
 }));
 // Two extra collections on top of the real articles one: "plain" (no page route: never paginated)
-// and "small" (its own pageSize: 4).
+// and "small" (its own pageSize: 4). ezjsdev lists everything on one page (COLLECTION_DEFAULTS.pageSize
+// 1000): "articles" is given the Axons default page size here (DEFAULT_PAGE_SIZE, 10).
 vi.mock("@/constants/site", async (importOriginal) => {
     const site = await importOriginal<typeof import("@/constants/site")>();
+    const { DEFAULT_PAGE_SIZE } = await import("@/lib/articles/pagination");
     const extra = {
+        articles: { ...site.ARTICLES_COLLECTION, pageSize: DEFAULT_PAGE_SIZE },
         plain: { ...site.ARTICLES_COLLECTION, id: "plain", pageHref: undefined },
         small: { ...site.ARTICLES_COLLECTION, id: "small", pageSize: 4 },
         off: { ...site.ARTICLES_COLLECTION, id: "off", enabled: false },

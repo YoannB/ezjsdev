@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ARTICLES_ENABLED, SITE_NAME } from "../../constants/site";
-import { aiButton } from "./support/ai";
-import { header, languageButton, themeToggle } from "./support/home";
+import { languageButton, themeToggle } from "./support/home";
 import { lp } from "./support/locale-path";
 import { localized, pagePath } from "./support/pathnames";
 import { isUncovered } from "./support/visibility";
@@ -16,7 +15,7 @@ const PAGES = [
     { name: "home", path: lp("en", "/"), articles: false },
     { name: "articles listing", path: localized("fr", "/articles"), articles: true },
     { name: "articles page 2", path: pagePath("fr", "/articles/page/[n]", 2), articles: true },
-    { name: "an article", path: "/fr/articles/visite-de-l-architecture", articles: true },
+    { name: "an article", path: "/fr/articles/reseau-de-neurones-en-javascript-pas-a-pas", articles: true },
     { name: "a legal page", path: localized("fr", "/legal"), articles: false },
 ];
 
@@ -53,18 +52,20 @@ test.describe("Without JavaScript", () => {
         });
     }
 
+    // ezjsdev: the footer is the IDE status bar (no "Home" link there; the brand links home).
     test("the footer navigation works (plain links)", async ({ page }) => {
         await page.goto(localized("fr", "/legal"));
-        await page.getByRole("contentinfo").getByRole("link", { name: "Accueil" }).click();
-        await expect(page).toHaveURL(/\/fr$/);
+        await page.getByRole("contentinfo").getByRole("link", { name: "Plan du site" }).click();
+        await expect(page).toHaveURL(new RegExp(`${localized("fr", "/sitemap")}$`));
         await expectReadable(page);
     });
 
     test("the header navigation works on desktop", async ({ page, isMobile }) => {
-        test.skip(isMobile, "the header nav lives behind the burger on mobile: the footer covers it");
+        test.skip(isMobile, "the activity bar lives behind the burger on mobile: the footer covers it");
         test.skip(!ARTICLES_ENABLED, "articles section disabled");
         await page.goto(lp("fr", "/"));
-        await header(page).getByRole("link", { name: "Articles" }).click();
+        // ezjsdev: the section links are the IDE activity bar, next to the title bar (header).
+        await page.locator(".ide-activity__nav").getByRole("link", { name: "Articles" }).click();
         await expect(page).toHaveURL(new RegExp(`${localized("fr", "/articles")}$`));
         await expectReadable(page);
     });
@@ -79,12 +80,11 @@ test.describe("Without JavaScript", () => {
         await expect(page).toHaveURL(new RegExp(`${localized("fr", "/articles")}$`));
     });
 
-    test("JS-only controls are not offered (AI, theme toggle, language menu, burger)", async ({ page }) => {
+    // ezjsdev: the IDE burger and panel toggles are not hidden without JS (site chrome, not Axons').
+    test("JS-only controls are not offered (theme toggle, language menu)", async ({ page }) => {
         await page.goto(lp("en", "/"));
         await expectReadable(page);
         await expect(themeToggle(page)).toBeHidden();
         await expect(languageButton(page)).toBeHidden();
-        await expect(header(page).locator(".menu-toggle")).toBeHidden();
-        await expect(aiButton(page)).toBeHidden();
     });
 });
