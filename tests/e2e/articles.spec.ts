@@ -3,6 +3,7 @@ import { ARTICLES_ENABLED } from "../../constants/site";
 import { blockDisqus } from "./support/disqus";
 import { acceptCookiesButton, cookieBanner, languageButton, languageOption } from "./support/home";
 import { lp, lpRe } from "./support/locale-path";
+import { E2E_PAGE_SIZE } from "./support/pagination";
 
 // Articles: listing -> article -> language switch onto the TRANSLATED slug, SEO tags, sitemap and
 // the home "latest articles" block. Relies on the EZJSDEV articles (content/articles/, translated in
@@ -32,9 +33,10 @@ test.describe("Articles", () => {
         await page.goto("/fr/articles");
         await ready(page);
         await expect(page.getByRole("heading", { level: 1, name: "Articles" })).toBeVisible();
-        // Newest first.
+        // Newest first; the E2E server lists E2E_PAGE_SIZE entries per page (tests/e2e/support/pagination.ts),
+        // the older ones are on page 2 (articles-pagination.spec.ts).
         const titles = page.locator(".article-feed .article-teaser__title");
-        await expect(titles).toHaveCount(16);
+        await expect(titles).toHaveCount(E2E_PAGE_SIZE);
         await expect(titles.nth(0)).toHaveText("Un réseau de neurones en JavaScript, pas à pas");
         await expect(titles.nth(1)).toHaveText("TCO 2015 - Round 3 - PegJump");
         await expect(titles.nth(2)).toHaveText("TCO 2015 - Round 2 - PathDefense");
@@ -81,9 +83,9 @@ test.describe("Articles", () => {
     });
 
     test("a slug from another language leads to the 404 page, not indexable", async ({ page }) => {
-        // Soft 404: app/[locale]/loading.tsx starts streaming before notFound() runs, so Next keeps
-        // the 200 status and adds robots noindex (same behavior as every page under [locale]).
-        await page.goto("/fr/articles/tco-2015-ronda-2-path-defense");
+        // A real 404 + robots noindex: nothing streams before notFound() under [locale].
+        const res = await page.goto("/fr/articles/tco-2015-ronda-2-path-defense");
+        expect(res?.status()).toBe(404);
         await expect(page.getByRole("heading", { level: 1, name: "404" })).toBeVisible();
         await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
         await expect(page.getByText("Nous avons fouillé tout le multivers")).toBeVisible();

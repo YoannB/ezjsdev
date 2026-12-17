@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, lp, lpRe } from "./support/locale-path";
 const at = (locale: string, path = "") => `/${locale}${path}`;
 
 // EZJSDEV "pense-bêtes" (reminders collection, constants/site.ts): listing, highlighted code, language
-// switch onto the TRANSLATED slug, soft 404, sitemap.xml and nav entry. Relies on the 14 reminders
+// switch onto the TRANSLATED slug, real 404, sitemap.xml and nav entry. Relies on the 14 reminders
 // migrated from the old site (content/reminders/), translated in every supported locale; the newest
 // is babel (2017-01-05), then bower (2015-03-30).
 
@@ -66,8 +66,9 @@ test.describe("Reminders", () => {
     });
 
     test("a slug from another language leads to the 404 page, not indexable", async ({ page }) => {
-        // Soft 404 (HTTP 200 + robots noindex), as for the articles: see docs/articles.md.
-        await page.goto(at("fr", "/pense-betes/github-cheat-sheet"));
+        // A real 404 + robots noindex, as for the articles: nothing streams before notFound().
+        const res = await page.goto(at("fr", "/pense-betes/github-cheat-sheet"));
+        expect(res?.status()).toBe(404);
         await expect(page.getByRole("heading", { level: 1, name: "404" })).toBeVisible();
         await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
     });

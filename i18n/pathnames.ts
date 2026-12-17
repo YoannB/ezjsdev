@@ -35,7 +35,7 @@ export const PATHNAMES = {
         it: "/articoli",
         pt: "/artigos",
     },
-    // [slug] = the TRANSLATED slug of the article (front matter), different per locale.
+    // [slug] = the translated slug of the article (front matter), different per locale.
     "/articles/[slug]": {
         fr: "/articles/[slug]",
         en: "/articles/[slug]",
@@ -43,6 +43,15 @@ export const PATHNAMES = {
         de: "/artikel/[slug]",
         it: "/articoli/[slug]",
         pt: "/artigos/[slug]",
+    },
+    // Listing page N >= 2 ([n] = the page number, the same in every locale; page 1 is "/articles").
+    "/articles/page/[n]": {
+        fr: "/articles/page/[n]",
+        en: "/articles/page/[n]",
+        es: "/articulos/pagina/[n]",
+        de: "/artikel/seite/[n]",
+        it: "/articoli/pagina/[n]",
+        pt: "/artigos/pagina/[n]",
     },
     "/cookies": {
         fr: "/cookies",
@@ -104,10 +113,10 @@ export const PATHNAMES = {
     },
 } as const;
 
-/** Logical key of a STATIC route of `P` (no dynamic `[param]` segment). */
+/** Logical key of a static route of `P` (no dynamic `[param]` segment). */
 export type StaticHref<P> = Exclude<Extract<keyof P, string>, `${string}[${string}`>;
 
-/** Logical keys of the STATIC routes (no dynamic `[param]` segment), in declaration order. */
+/** Logical keys of the static routes (no dynamic `[param]` segment), in declaration order. */
 export function staticHrefs<P extends Readonly<Record<string, unknown>>>(pathnames: P): StaticHref<P>[] {
     return Object.keys(pathnames).filter((href) => !href.includes("[")) as StaticHref<P>[];
 }

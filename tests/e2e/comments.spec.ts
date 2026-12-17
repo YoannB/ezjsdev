@@ -6,11 +6,11 @@ import { cookieBanner } from "./support/home";
 import { lp } from "./support/locale-path";
 
 // Comments under collection entries (docs/articles.md → Comments). Needs a build that saw a
-// shortname: CI sets a FAKE NEXT_PUBLIC_DISQUS_SHORTNAME, and every request to Disqus is
-// intercepted and aborted (support/disqus.ts), so the specs check what the page TRIES to load.
+// shortname: CI sets a fake NEXT_PUBLIC_DISQUS_SHORTNAME, and every request to Disqus is
+// intercepted and aborted (support/disqus.ts), so the specs check what the page tries to load.
 // ezjsdev: the migrated entries (2013–2017 articles and reminders) are archived (constants/site.ts →
 // COLLECTION_DEFAULTS.archiveBefore); the only non-archived entry so far is the neural-network-js article.
-// ENTRY is its French page; OTHER_ENTRY, its English translation, is another entry PAGE (what is checked
+// ENTRY is its French page; OTHER_ENTRY, its English translation, is another entry page (what is checked
 // there is the gate's "this page only" state and the recorded consent, not the thread). When a second
 // non-archived entry is published, point OTHER_ENTRY at it. Explicit "/fr": see ARCHIVED_REMINDER below.
 

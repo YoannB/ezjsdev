@@ -35,6 +35,9 @@ test.describe("Archive badges", () => {
     }) => {
         await page.goto(at("fr", "/articles"));
         await ready(page);
+        // The E2E server lists 10 entries per page (tests/e2e/support/pagination.ts): "load more"
+        // appends the rest, so every card is on screen (the deployed site shows them all at once).
+        await page.getByRole("link", { name: "Charger la suite" }).click();
         const cards = page.locator(".article-feed .article-teaser");
         await expect(cards).toHaveCount(16);
         await expect(page.locator(".article-feed .entry-badge--archive")).toHaveCount(15);
