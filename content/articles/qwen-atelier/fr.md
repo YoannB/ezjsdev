@@ -1,7 +1,7 @@
 ---
 title: "Qwen 4 en local : un site dérivé d'Axons, codé sur mon PC de jeu"
 slug: qwen-4-en-local-un-site-derive-d-axons
-date: 2026-12-19
+date: 2026-12-22
 description: "Pendant 6 jours, Qwen 4 a codé un site dérivé d'Axons sur mon PC de jeu. Le cadre, les chiffres et ce qui a coincé."
 image: /articles/qwen-atelier/couverture.png
 ---
@@ -65,7 +65,7 @@ La maquette et le cahier des charges sont dans le dépôt, dans [mockups/home.pn
 
 Qwen travaillait dans OpenCode, avec mes propres agents. Il y a un chef, un architecte, un développeur, un testeur, etc. Ils se passent les tâches à partir de specs et d'un fichier de statut. Les sous-agents sont lancés un par un.
 
-J'avais pensé cet environnement de mai à septembre 2026 pour de petits modèles locaux, sans vrai succès. Comme aucun petit modèle n'y arrivait, il impose par exemple un seul outil à la fois. Claude l'a repris et corrigé pour ce test.
+J'avais pensé cet environnement de mai à septembre 2026 pour de petits modèles locaux, sans vrai succès. Il impose par exemple un seul outil à la fois, parce qu'aucun petit modèle n'y arrivait avant. Claude l'a repris et corrigé pour ce test.
 
 ## Ce que Qwen a fait
 
@@ -78,7 +78,7 @@ J'avais pensé cet environnement de mai à septembre 2026 pour de petits modèle
 
 Les 34 autres images du site ne sont pas des photos. Ce sont des aplats de couleur unie, faits par un script sharp, qui tiennent la place des images manquantes.
 
-Par rapport à Axons v0.21.0, 195 fichiers ont été modifiés, avec 8 401 lignes ajoutées et 2 599 supprimées. Les 68 fichiers binaires (images et polices) ne comptent pas dans les lignes.
+Par rapport à Axons v0.21.0, 195 fichiers ont été modifiés, avec 8 401 lignes ajoutées et 2 599 supprimées. Les 68 fichiers binaires (images et polices) ne comptent pas dans les lignes. C'était l'état au moment du post. Un dernier petit correctif de la CI a ajouté 33 lignes depuis, soit 8 434 au total.
 
 ## Ce qui ne vient pas de lui
 
@@ -117,7 +117,7 @@ Le temps se répartit ainsi.
 | Écriture (texte et appels d'outils) | environ 6 h | 9 %   |
 | Commandes                           | 4,5 h       | 7,5 % |
 
-La mesure exclut le temps des délégations, pour ne pas compter deux fois les sous-agents. L'écriture elle-même ne pèse qu'environ 6 heures. L'essentiel du temps part dans la réflexion. Le reste part surtout à relire et à résumer ce qui ne tient pas dans 64k.
+La mesure exclut le temps des délégations, pour ne pas compter deux fois les sous-agents. L'écriture elle-même ne pèse qu'environ 6 heures (5,8 h sur l'infographie). Selon la façon de mesurer, on trouve entre 5,6 h et 7,7 h. L'essentiel du temps part dans la réflexion. Le reste part surtout à relire et à résumer ce qui ne tient pas dans 64k.
 
 ## Ce qui a marché, ce qui a coincé
 
@@ -136,7 +136,7 @@ Ce qui a coincé :
 - **Les images WebP.** LM Studio ne transmettait pas le WebP au modèle, même après avoir déclaré la lecture d'images dans `opencode.json`. Il a fallu faire une copie PNG de la maquette. Une session a aussi été perdue sur une erreur 400 en ouvrant un fichier `.webp`.
 - **Les tests.** Avec 64k, charger Playwright et les fichiers utiles obligeait à compacter presque à chaque message. 5 specs de tests e2e étaient prévues. La première a fonctionné, mais il a fallu environ 5 h 30 pour l'écrire et la faire passer. Les 4 autres auraient sûrement pris plusieurs jours de plus, j'ai arrêté là. Je l'ai noté avec Claude.
 
-Avec Claude, nous avons aussi constaté une chose. Nous avions surestimé Qwen et les 64k sur certaines parties, et sous-estimé Qwen sur d'autres.
+Avec Claude, on a aussi constaté qu'on avait surestimé Qwen et les 64k sur certaines parties, et sous-estimé Qwen sur d'autres.
 
 ## Ce que j'en retiens
 
