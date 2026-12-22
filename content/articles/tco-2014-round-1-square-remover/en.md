@@ -4,6 +4,7 @@ slug: tco-2014-round-1-square-remover
 date: 2014-04-24
 description: "Top Coder Open 2014 Round 1: the SquareRemover problem."
 image: /articles/tco-2014-round-1-square-remover/visualizer.png
+imageFull: /articles/tco-2014-round-1-square-remover/visualizer.png
 ---
 
 _TopCoder TCO 2014 (24-04-2014)_

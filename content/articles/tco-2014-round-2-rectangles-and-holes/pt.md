@@ -4,6 +4,7 @@ slug: tco-2014-ronda-2-rectangles-and-holes
 date: 2014-06-11
 description: "Top Coder Open 2014 Ronda 2: o problema RectanglesAndHoles."
 image: /articles/tco-2014-round-2-rectangles-and-holes/visualizer.png
+imageFull: /articles/tco-2014-round-2-rectangles-and-holes/visualizer.png
 ---
 
 _TopCoder TCO 2014 (11-06-2014)_

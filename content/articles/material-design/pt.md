@@ -4,6 +4,7 @@ slug: pagina-simples-material-design
 date: 2015-05-25
 description: "Material Design: um template simples para começar."
 image: /articles/material-design/material-design.css.png
+imageFull: /articles/material-design/material-design.css.png
 ---
 
 Criação de um ficheiro css para utilizar facilmente todas as cores do Material Design, disponível com bower [AQUI][3], e de um ficheiro para o Design [AQUI][4].

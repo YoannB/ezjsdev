@@ -4,6 +4,7 @@ slug: tco-2014-ronda-3-collage-maker
 date: 2014-07-09
 description: "Top Coder Open 2014 Ronda 3: el problema CollageMaker."
 image: /articles/tco-2014-round-3-collage-maker/visualizer.png
+imageFull: /articles/tco-2014-round-3-collage-maker/visualizer.png
 ---
 
 _TopCoder TCO 2014 (09-07-2014)_

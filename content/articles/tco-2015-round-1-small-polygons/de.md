@@ -4,6 +4,7 @@ slug: tco-2015-runde-1-small-polygons
 date: 2015-06-20
 description: "Top Coder Open 2015 Runde 1: das Problem SmallPolygons."
 image: /articles/tco-2015-round-1-small-polygons/seed-5-np-1368-n-6-polygonization-180sec.png
+imageFull: /articles/tco-2015-round-1-small-polygons/seed-5-np-1368-n-6-polygonization-180sec.png
 ---
 
 _TopCoder TCO 2015 (20-04-2015)_

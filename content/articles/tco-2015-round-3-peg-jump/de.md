@@ -4,6 +4,7 @@ slug: tco-2015-runde-3-peg-jump
 date: 2015-07-22
 description: "Top Coder Open 2015 Runde 3: das Problem PegJump."
 image: /articles/tco-2015-round-3-peg-jump/pegjump-seed1-init.png
+imageFull: /articles/tco-2015-round-3-peg-jump/pegjump-seed1-init.png
 ---
 
 _TopCoder TCO 2015 (22-06-2015)_
