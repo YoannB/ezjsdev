@@ -4,6 +4,7 @@ slug: tco-2015-runde-2-path-defense
 date: 2015-07-20
 description: "Top Coder Open 2015 Runde 2: das Problem PathDefense."
 image: /articles/tco-2015-round-2-path-defense/pathdefense-seed1-init.png
+imageFull: /articles/tco-2015-round-2-path-defense/pathdefense-seed1-init.png
 ---
 
 _TopCoder TCO 2015 (25-05-2015)_
