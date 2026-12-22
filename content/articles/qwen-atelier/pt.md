@@ -1,12 +1,12 @@
 ---
 title: "Qwen 4 em local: um site derivado do Axons, programado no meu PC de jogos"
 slug: qwen-4-em-local-um-site-derivado-do-axons
-date: 2026-12-22
+date: 2026-12-23
 description: "Durante 6 dias, o Qwen 4 programou um site derivado do Axons no meu PC de jogos. O enquadramento, os números e o que encravou."
 image: /articles/qwen-atelier/couverture.png
+imageFull: /articles/qwen-atelier/infographie.png
+imageFrame: false
 ---
-
-[Ver a infografia em tamanho grande](/articles/qwen-atelier/infographie.png)
 
 Durante 6 dias, em dezembro de 2026, um modelo de IA escreveu o código de um site. Corria na placa gráfica do meu PC de jogos. O modelo é o Qwen 4 35B A3B. Não partiu do zero. Trabalhou dentro da minha base [Axons](https://github.com/YoannB/axons) (Next.js, versão 0.21.0) para dela derivar o site de apresentação de um carpinteiro. O artesão é fictício, mas o site está online e o código é público:
 

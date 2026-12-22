@@ -1,12 +1,12 @@
 ---
 title: "Qwen 4 lokal: eine Website auf Basis von Axons, programmiert auf meinem Gaming-PC"
 slug: qwen-4-lokal-eine-website-auf-basis-von-axons
-date: 2026-12-22
+date: 2026-12-23
 description: "6 Tage lang hat Qwen 4 auf meinem Gaming-PC eine Website auf Basis von Axons programmiert. Der Rahmen, die Zahlen und was gehakt hat."
 image: /articles/qwen-atelier/couverture.png
+imageFull: /articles/qwen-atelier/infographie.png
+imageFrame: false
 ---
-
-[Die Infografik in voller Größe ansehen](/articles/qwen-atelier/infographie.png)
 
 6 Tage lang, im Dezember 2026, hat ein KI-Modell den Code einer Website geschrieben. Es lief auf der Grafikkarte meines Gaming-PCs. Das Modell ist Qwen 4 35B A3B. Es fing nicht bei null an. Es hat in meiner Basis [Axons](https://github.com/YoannB/axons) (Next.js, Version 0.21.0) gearbeitet, um daraus die Website eines Tischlers abzuleiten. Der Handwerker ist erfunden, aber die Website ist online und der Code ist öffentlich:
 

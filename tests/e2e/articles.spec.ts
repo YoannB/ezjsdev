@@ -7,7 +7,7 @@ import { E2E_PAGE_SIZE } from "./support/pagination";
 
 // Articles: listing -> article -> language switch onto the TRANSLATED slug, SEO tags, sitemap and
 // the home "latest articles" block. Relies on the EZJSDEV articles (content/articles/, translated in
-// every supported locale): qwen-atelier (2026-12-22) and neural-network-js (2026-11-25), the only
+// every supported locale): qwen-atelier (2026-12-23) and neural-network-js (2026-11-25), the only
 // non-archived ones, then the two most recent archives tco-2015-round-3-peg-jump (2015-07-22) and tco-2015-round-2-path-defense
 // (2015-07-20); material-design carries the GFM table.
 

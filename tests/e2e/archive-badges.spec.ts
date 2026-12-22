@@ -7,12 +7,12 @@ import { acceptCookiesButton, cookieBanner } from "./support/home";
 
 // EZJSDEV archive rules (constants/site.ts → collectionDefaults: { newForDays: 90, archiveBefore:
 // "2018-01-01" }): every migrated article (2013–2015) and reminder (2013–2017) is an archive, never
-// "New", and the reminders home block is titled as archives. The qwen-atelier (2026-12-22) and
+// "New", and the reminders home block is titled as archives. The qwen-atelier (2026-12-23) and
 // neural-network-js (2026-11-25) articles are the only non-archived entries: "New" for 90 days, then no
 // badge at all. Whether each one is still new is computed with the site's own rule and "today" in the site's time zone (i18n/request.ts
 // → timeZone), so the spec keeps passing once the window closes.
 const LIVE_ARTICLES = [
-    { date: "2026-12-22", title: "Qwen 4 en local : un site dérivé d'Axons, codé sur mon PC de jeu" },
+    { date: "2026-12-23", title: "Qwen 4 en local : un site dérivé d'Axons, codé sur mon PC de jeu" },
     { date: "2026-11-25", title: "Un réseau de neurones en JavaScript, pas à pas" },
 ];
 const isNew = (article: { date: string; title: string }) =>

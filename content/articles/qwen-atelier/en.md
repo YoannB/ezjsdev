@@ -1,12 +1,12 @@
 ---
 title: "Qwen 4 locally: a site derived from Axons, coded on my gaming PC"
 slug: qwen-4-locally-a-site-derived-from-axons
-date: 2026-12-22
+date: 2026-12-23
 description: "For 6 days, Qwen 4 coded a site derived from Axons on my gaming PC. The setup, the figures and what got stuck."
 image: /articles/qwen-atelier/couverture.png
+imageFull: /articles/qwen-atelier/infographie.png
+imageFrame: false
 ---
-
-[See the infographic full size](/articles/qwen-atelier/infographie.png)
 
 For 6 days, in December 2026, an AI model wrote the code of a website. It ran on the graphics card of my gaming PC. The model is Qwen 4 35B A3B. It did not start from scratch. It worked inside my [Axons](https://github.com/YoannB/axons) base (Next.js, version 0.21.0) to derive the showcase site of a carpenter. The craftsman is fictional, but the site is online and the code is public:
 
