@@ -470,6 +470,12 @@
             "description": "Yoann Barbier, programador full-stack independente em Nantes (França): sites e aplicações web com React, TypeScript e Node.js, desenvolvidos com IA, mantendo o controlo da qualidade."
         }
     },
+    "entryCover": {
+        "open": "Ampliar a imagem",
+        "dialog": "Imagem ampliada",
+        "zoomIn": "Aproximar",
+        "zoomOut": "Ajustar ao ecrã"
+    },
     "entryStatus": {
         "new": "Novo",
         "archive": "Arquivo",

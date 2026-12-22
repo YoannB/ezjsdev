@@ -470,6 +470,12 @@
             "description": "Yoann Barbier, freiberuflicher Full-Stack-Entwickler in Nantes (Frankreich): Websites und Webanwendungen mit React, TypeScript und Node.js, mit KI entwickelt, ohne die Qualität aus der Hand zu geben."
         }
     },
+    "entryCover": {
+        "open": "Bild vergrößern",
+        "dialog": "Vergrößertes Bild",
+        "zoomIn": "Hineinzoomen",
+        "zoomOut": "An Bildschirm anpassen"
+    },
     "entryStatus": {
         "new": "Neu",
         "archive": "Archiv",
