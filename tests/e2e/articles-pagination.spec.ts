@@ -7,15 +7,15 @@ import { E2E_PAGE_SIZE } from "./support/pagination";
 import { localized, pagePath } from "./support/pathnames";
 
 // Listing pagination (docs/articles.md → Pagination). The E2E server lists E2E_PAGE_SIZE (10) entries
-// per page (COLLECTION_PAGE_SIZE, tests/e2e/support/pagination.ts), so the 16 ezjsdev articles make a
-// 2-page listing: page 1 starts with the neural network article, page 2 holds the 6 oldest, from
-// "Blog pour GitHub" (2014-05-25). The deployed site lists everything on one page (pageSize 1000).
+// per page (COLLECTION_PAGE_SIZE, tests/e2e/support/pagination.ts), so the 17 ezjsdev articles make a
+// 2-page listing: page 1 starts with the Qwen 4 article, page 2 holds the 7 oldest, from
+// "TCO 2014 - Round 2 - RectanglesAndHoles" (2014-06-11). The deployed site lists everything on one page (pageSize 1000).
 
 const LIST = localized("fr", "/articles");
 const PAGE_2 = pagePath("fr", "/articles/page/[n]", 2);
-const TOTAL = 16;
-const NEWEST = "Un réseau de neurones en JavaScript, pas à pas";
-const OLDER = "Blog pour GitHub";
+const TOTAL = 17;
+const NEWEST = "Qwen 4 en local : un site dérivé d'Axons, codé sur mon PC de jeu";
+const OLDER = "TCO 2014 - Round 2 - RectanglesAndHoles";
 
 async function ready(page: Page) {
     await expect(page.locator("#app-splash")).toHaveClass(/is-leaving/);
@@ -107,7 +107,7 @@ test.describe("Articles pagination", () => {
 
         // An appended card is a plain link: it opens the entry (full navigation).
         await titles(page).nth(E2E_PAGE_SIZE).getByRole("link").click();
-        await expect(page).toHaveURL(/\/fr\/articles\/blog-pour-github$/);
+        await expect(page).toHaveURL(/\/fr\/articles\/tco-2014-round-2-rectangles-and-holes$/);
     });
 
     test("language switch keeps the page number, also after a load more", async ({ page }) => {
