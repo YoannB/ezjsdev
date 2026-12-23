@@ -90,8 +90,8 @@ export interface SiteVersionDisplay {
     /** Where the version links to; null = plain text. */
     readonly href: string | null;
 }
-/** Discreet site version in the status bar (IdeShell.tsx), linked to the GitHub release of its tag: publish
- * that release for each version, or the link answers 404. */
+/** Discreet site version in the status bar (IdeShell.tsx), linked to the GitHub release of its tag (without
+ * a release, GitHub shows the tag; without the tag, 404). */
 export const SITE_VERSION_DISPLAY: SiteVersionDisplay = {
     enabled: true,
     href: `${GITHUB_URL}/releases/tag/v${SITE_VERSION}`,
