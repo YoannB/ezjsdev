@@ -38,7 +38,9 @@
     "footer": {
         "tagline": "Desarrollo full-stack independiente, con base en Nantes (Francia).",
         "rights": "© {year} {site}. Todos los derechos reservados.",
-        "builtWith": "Construido con Next.js, Material UI, next-intl y OpenRouter"
+        "builtWith": "Construido con Next.js, Material UI, next-intl y OpenRouter",
+        "madeWith": "Hecho con <axons>Axons</axons>",
+        "version": "Versión {version}"
     },
     "cookie": {
         "message": "Este sitio utiliza cookies y servicios de terceros que requieren tu consentimiento, para las finalidades siguientes. Puedes aceptarlos o rechazarlos.",
@@ -596,5 +598,14 @@
             "thumbAlt": "Captura de la página de inicio de Axons en francés: el título «Le boilerplate Next.js pour vos sites SEO» y los botones «Voir la démo» y «Plan du site».",
             "thumbError": "Vista previa no disponible. El enlace «Abrir el sitio» sigue funcionando."
         }
+    },
+    "update": {
+        "title": "Actualización disponible",
+        "message": "Hay una nueva versión disponible.",
+        "reload": "Actualizar",
+        "notes": "Novedades",
+        "confirmTitle": "¿Actualizar la página?",
+        "confirmMessage": "Se perderá el texto no guardado de esta página.",
+        "cancel": "Cancelar"
     }
 }
