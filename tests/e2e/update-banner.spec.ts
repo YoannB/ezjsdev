@@ -182,6 +182,11 @@ test.describe("Update notice", () => {
             await page.goto(lp(locale, "/"));
             await expect(page.locator("#app-splash")).toHaveClass(/is-leaving/);
             const height = (await page.getByRole("contentinfo").boundingBox())!.height;
+            for (const width of [1280, 1024]) {
+                await page.setViewportSize({ width, height: 800 });
+                await expectNoOverflow(page);
+                await expectOneLine(page);
+            }
             await interact(page);
             await expect(bar(page)).toBeVisible();
             for (const width of [1024, 1263, 1264, 1280, 1311, 1312]) {
@@ -258,6 +263,8 @@ test.describe("Update notice, touch screen", () => {
         await interact(page);
         await expect(bar(page)).toBeVisible();
         expect((await refresh(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        const version = (await page.locator("a.ide-statusbar__version").boundingBox())!;
+        expect(version.height).toBeGreaterThanOrEqual(44);
         expect(await page.getByRole("contentinfo").boundingBox()).toEqual(before);
         await expectNoOverflow(page);
     });

@@ -460,6 +460,7 @@
     min-width: 0;
 }
 .ide-statusbar__links a,
+a.ide-statusbar__version,
 .ide-statusbar__btn {
     display: inline-flex;
     align-items: center;
@@ -472,6 +473,7 @@
     cursor: pointer;
 }
 .ide-statusbar__links a:hover,
+a.ide-statusbar__version:hover,
 .ide-statusbar__btn:hover {
     color: var(--text-1);
     text-decoration: underline;
@@ -485,8 +487,10 @@
     align-items: center;
     gap: 0.75rem;
 }
-.ide-statusbar__version {
+.ide .ide-statusbar__version:not(:hover) {
     color: var(--muted);
+}
+.ide-statusbar__version {
     white-space: nowrap;
 }
 /* Update notice (Axons: components/layout/UpdateBanner.tsx, styles/pages/update-banner.css), placed
@@ -521,6 +525,7 @@
 }
 @media (pointer: coarse) {
     .ide-statusbar__links a,
+    a.ide-statusbar__version,
     .ide-statusbar__btn {
         min-height: 2.75rem;
     }

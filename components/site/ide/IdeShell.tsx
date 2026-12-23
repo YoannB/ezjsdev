@@ -52,6 +52,7 @@ const MQ_WIDE = "(min-width: 80rem)";
 // Site version, discreet: a link when SITE_VERSION_DISPLAY.href is set, else plain text.
 function SiteVersion() {
     const t = useTranslations("footer");
+    const tc = useTranslations("common");
     const { enabled, href } = SITE_VERSION_DISPLAY;
     if (!enabled || SITE_VERSION === "") return null;
     const label = t("version", { version: SITE_VERSION });
@@ -60,6 +61,7 @@ function SiteVersion() {
     ) : (
         <a className="ide-statusbar__version" href={href} target="_blank" rel="noopener noreferrer">
             {label}
+            <span className="ide-sr"> {tc("newTab")}</span>
         </a>
     );
 }

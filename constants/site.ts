@@ -90,11 +90,11 @@ export interface SiteVersionDisplay {
     /** Where the version links to; null = plain text. */
     readonly href: string | null;
 }
-/** Discreet site version in the status bar (IdeShell.tsx). ezjsdev: plain text, the repository has tags but no
- * GitHub release. */
+/** Discreet site version in the status bar (IdeShell.tsx), linked to the GitHub release of its tag: publish
+ * that release for each version, or the link answers 404. */
 export const SITE_VERSION_DISPLAY: SiteVersionDisplay = {
     enabled: true,
-    href: null,
+    href: `${GITHUB_URL}/releases/tag/v${SITE_VERSION}`,
 };
 /** "Made with Axons" credit in the footer: a link to the Axons repository, without its version. */
 export const MADE_WITH_AXONS: boolean = false;
