@@ -27,6 +27,7 @@
 /* Kept: the .article-card / .dur look reused by ArticleTeaser (collection listings, home blocks). */
 @import "../styles/home/seo-resources.css";
 @import "../styles/pages/cookie-banner.css";
+@import "../styles/pages/update-banner.css";
 @import "../styles/pages/static.css";
 @import "../styles/pages/not-found.css";
 @import "../styles/articles.css";

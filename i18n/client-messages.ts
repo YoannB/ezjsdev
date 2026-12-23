@@ -16,4 +16,5 @@ export const CLIENT_MESSAGES: readonly string[] = [
     "notFound",
     "showcase",
     "theme",
+    "update",
 ];
