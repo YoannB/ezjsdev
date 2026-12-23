@@ -34,6 +34,22 @@ test.describe("Versions", () => {
     test("the footer shows the site version", async ({ page }) => {
         test.skip(!SITE_VERSION_DISPLAY.enabled, "version hidden on this site (SITE_VERSION_DISPLAY)");
         await page.goto(lp("en", "/"));
-        await expect(page.getByRole("contentinfo").getByText(pkg.version)).toBeVisible();
+        const version = page.getByRole("contentinfo").getByText(pkg.version);
+        await expect(version).toBeVisible();
+        const { href } = SITE_VERSION_DISPLAY;
+        if (href === null) await expect(page.getByRole("contentinfo").locator("a", { has: version })).toHaveCount(0);
+    });
+
+    // ezjsdev: copyright on the left, links in the middle, version on the right.
+    test("status bar order: copyright, links, version", async ({ page }) => {
+        test.skip(!SITE_VERSION_DISPLAY.enabled, "version hidden on this site (SITE_VERSION_DISPLAY)");
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto(lp("en", "/"));
+        const left = async (selector: string) => (await page.locator(selector).boundingBox())!.x;
+        const links = (await page.locator(".ide-statusbar__links").boundingBox())!;
+        expect(await left(".ide-statusbar__meta")).toBeLessThan(links.x);
+        expect(await left(".ide-statusbar__version")).toBeGreaterThan(links.x + links.width);
+        const version = (await page.locator(".ide-statusbar__version").boundingBox())!;
+        expect(1280 - (version.x + version.width)).toBeLessThan(20);
     });
 });
