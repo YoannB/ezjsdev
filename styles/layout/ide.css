@@ -692,9 +692,19 @@
     }
 }
 
-/* No room for the notice's sentence (the longest of the 6 languages needs 1156px): only the button is
-   seen, the sentence is still read (clipped like .ide-sr). */
-@media (min-width: 64rem) and (max-width: 74.99rem) {
+/* System fonts differ: DejaVu Sans (Linux) is ~12% wider than Segoe UI. With the widest and the longest
+   of the 6 languages, the bar needs 1297px with the notice's sentence, 1063px without: tighter gaps
+   (-48px) up to 82rem, and below 79rem only the button is seen, the sentence is still read (clipped
+   like .ide-sr). */
+@media (min-width: 64rem) and (max-width: 81.99rem) {
+    .ide-statusbar {
+        column-gap: 0.5rem;
+    }
+    .ide-statusbar__links {
+        column-gap: 0.5rem;
+    }
+}
+@media (min-width: 64rem) and (max-width: 78.99rem) {
     .ide-statusbar .update-bar__text {
         position: absolute;
         width: 1px;

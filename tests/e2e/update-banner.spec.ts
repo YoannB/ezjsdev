@@ -174,7 +174,9 @@ test.describe("Update notice", () => {
     }
 
     for (const locale of LOCALES) {
-        test(`${locale}: the status bar holds on one line at 1024, 1200 and 1280px`, async ({ page }) => {
+        test(`${locale}: the status bar holds on one line at 1024, 1264 and 1280px, whatever the font`, async ({
+            page,
+        }) => {
             await publish(page, "other-deploy");
             await page.setViewportSize({ width: 1024, height: 800 });
             await page.goto(lp(locale, "/"));
@@ -182,11 +184,18 @@ test.describe("Update notice", () => {
             const height = (await page.getByRole("contentinfo").boundingBox())!.height;
             await interact(page);
             await expect(bar(page)).toBeVisible();
-            for (const width of [1024, 1199, 1200, 1280]) {
+            for (const width of [1024, 1263, 1264, 1280, 1311, 1312]) {
                 await page.setViewportSize({ width, height: 800 });
                 await expectNoOverflow(page);
                 await expectOneLine(page);
                 expect((await page.getByRole("contentinfo").boundingBox())!.height).toBe(height);
+            }
+            // A wide system font (DejaVu Sans on Linux, Verdana on Windows and macOS).
+            await page.addStyleTag({ content: '.ide-statusbar * { font-family: "DejaVu Sans", Verdana !important; }' });
+            for (const width of [1024, 1264, 1312]) {
+                await page.setViewportSize({ width, height: 800 });
+                await expectNoOverflow(page);
+                await expectOneLine(page);
             }
         });
     }
