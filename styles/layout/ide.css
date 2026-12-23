@@ -15,6 +15,7 @@
 .ide {
     --ide-bar-h: 3.25rem;
     --ide-row: 2rem;
+    --ide-notice-h: 3.5rem; /* update notice below 64rem */
     --ide-panel-bg: var(--ez-panel); /* styles/tokens.css */
     --ide-current: var(--ez-selection);
     --ide-hover: color-mix(in oklab, var(--text-1) 7%, transparent);
@@ -459,6 +460,7 @@
     min-width: 0;
 }
 .ide-statusbar__links a,
+a.ide-statusbar__version,
 .ide-statusbar__btn {
     display: inline-flex;
     align-items: center;
@@ -471,6 +473,7 @@
     cursor: pointer;
 }
 .ide-statusbar__links a:hover,
+a.ide-statusbar__version:hover,
 .ide-statusbar__btn:hover {
     color: var(--text-1);
     text-decoration: underline;
@@ -479,8 +482,50 @@
     margin: 0;
     color: var(--muted);
 }
+.ide-statusbar__end {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.ide .ide-statusbar__version:not(:hover) {
+    color: var(--muted);
+}
+.ide-statusbar__version {
+    white-space: nowrap;
+}
+/* Update notice (Axons: components/layout/UpdateBanner.tsx, styles/pages/update-banner.css), placed
+   in the status bar instead of under the header. Here < 64rem: fixed at the bottom of the screen,
+   under the tabs (20), the drawer (25) and the cookie banner (60). */
+.ide-statusbar .update-bar-region {
+    position: fixed;
+    z-index: 19;
+    inset: auto 0 0;
+}
+.ide-statusbar .update-bar {
+    min-height: var(--ide-notice-h);
+    padding: 0.35rem 0.9rem;
+    border-top: 1px solid var(--border-2);
+    border-bottom: 0;
+}
+.ide-statusbar .update-bar__text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+.ide-statusbar .update-bar button {
+    min-height: 2.75rem;
+}
+@media (max-width: 63.99rem) {
+    /* The end of the page stays reachable, and a focused element is never left under the notice. */
+    .ide-statusbar:has(.update-bar) {
+        padding-bottom: calc(var(--ide-notice-h) + 0.35rem);
+    }
+    html:has(.ide-statusbar .update-bar) {
+        scroll-padding-bottom: 4rem;
+    }
+}
 @media (pointer: coarse) {
     .ide-statusbar__links a,
+    a.ide-statusbar__version,
     .ide-statusbar__btn {
         min-height: 2.75rem;
     }
@@ -549,6 +594,43 @@
         min-height: 0;
         overflow-y: auto;
     }
+    /* One line whatever it holds: copyright | links (centered) | notice + version. */
+    .ide-statusbar {
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    }
+    .ide-statusbar__links {
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    .ide-statusbar__end {
+        justify-content: flex-end;
+    }
+    .ide-statusbar .update-bar-region {
+        position: static;
+    }
+    .ide-statusbar .update-bar {
+        gap: 0.75rem;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+    .ide-statusbar .update-bar__text {
+        font-size: inherit;
+        white-space: nowrap;
+    }
+    .ide-statusbar .update-bar button {
+        min-height: 1.75rem; /* the height of the links: the bar does not grow */
+        padding-block: 0;
+        font-size: 0.8rem;
+    }
+    @media (pointer: coarse) {
+        .ide-statusbar .update-bar button {
+            min-height: 2.75rem; /* here too, the height of the links */
+        }
+    }
     /* Preview = right column; closed = a slim strip with its toggle. */
     .ide-panel--preview {
         display: flex;
@@ -612,6 +694,29 @@
     }
     .ide-panel--preview[data-state="auto"] .ide-panel__chevron {
         transform: rotate(180deg);
+    }
+}
+
+/* System fonts differ: DejaVu Sans (Linux) is ~12% wider than Segoe UI. With the widest and the longest
+   of the 6 languages, the bar needs 1297px with the notice's sentence, 1063px without: tighter gaps
+   (-48px) up to 82rem, and below 79rem only the button is seen, the sentence is still read (clipped
+   like .ide-sr). */
+@media (min-width: 64rem) and (max-width: 81.99rem) {
+    .ide-statusbar {
+        column-gap: 0.5rem;
+    }
+    .ide-statusbar__links {
+        column-gap: 0.5rem;
+    }
+}
+@media (min-width: 64rem) and (max-width: 78.99rem) {
+    .ide-statusbar .update-bar__text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 }
 

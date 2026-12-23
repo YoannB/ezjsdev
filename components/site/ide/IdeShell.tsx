@@ -1,8 +1,18 @@
 "use client";
+import { UpdateBanner } from "@/components/layout/UpdateBanner";
 import { LanguageSwitcher, Logo, Tabs, ThemeToggle } from "@/components/ui";
-import { CONSENT_REQUIRED, GITHUB_LINK_ENABLED, GITHUB_URL, SITE_NAME } from "@/constants/site";
+import {
+    CONSENT_REQUIRED,
+    GITHUB_LINK_ENABLED,
+    GITHUB_URL,
+    SITE_NAME,
+    SITE_VERSION,
+    SITE_VERSION_DISPLAY,
+    UPDATE_NOTICE,
+} from "@/constants/site";
 import { useCookieConsent } from "@/hooks/use-consent";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useUpdateHold } from "@/hooks/use-update-check";
 import { Link, usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { useTranslations } from "next-intl";
@@ -38,6 +48,23 @@ const HOME_ID = "home/page";
 // Same breakpoints as the CSS (rem, so browser zoom switches layouts like a narrower screen).
 const MQ_DESKTOP = "(min-width: 64rem)";
 const MQ_WIDE = "(min-width: 80rem)";
+
+// Site version, discreet: a link when SITE_VERSION_DISPLAY.href is set, else plain text.
+function SiteVersion() {
+    const t = useTranslations("footer");
+    const tc = useTranslations("common");
+    const { enabled, href } = SITE_VERSION_DISPLAY;
+    if (!enabled || SITE_VERSION === "") return null;
+    const label = t("version", { version: SITE_VERSION });
+    return href === null ? (
+        <span className="ide-statusbar__version">{label}</span>
+    ) : (
+        <a className="ide-statusbar__version" href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+            <span className="ide-sr"> {tc("newTab")}</span>
+        </a>
+    );
+}
 
 export function IdeShell({ tree, siteUrl, children }: { tree: TreeNode[]; siteUrl: string; children: ReactNode }) {
     const t = useTranslations("ide");
@@ -90,6 +117,9 @@ export function IdeShell({ tree, siteUrl, children }: { tree: TreeNode[]; siteUr
         setDrawerFor(null);
         burgerRef.current?.focus();
     };
+    // The status bar (and the update notice in it) is inert under the drawer: a notice arriving then
+    // would never be announced. It waits, and shows when the drawer closes.
+    useUpdateHold(drawerOpen);
     // Focus moves INTO the drawer when it opens (DOM sync with an external system: focus).
     useEffect(() => {
         if (drawerOpen) explorerRef.current?.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')?.focus();
@@ -325,7 +355,12 @@ export function IdeShell({ tree, siteUrl, children }: { tree: TreeNode[]; siteUr
                     </p>
                 </div>
 
+                {/* Copyright, links, then the update notice and the version. The notice is a fixed bar at the
+                    bottom of the screen below 64rem, where the document scrolls (styles/layout/ide.css). */}
                 <footer className="ide-statusbar" inert={drawerOpen || undefined}>
+                    <p className="ide-statusbar__meta">
+                        {tf("rights", { year: new Date().getFullYear(), site: SITE_NAME })}
+                    </p>
                     <nav className="ide-statusbar__links" aria-label={t("statusbar")}>
                         <Link href="/sitemap">{tn("sitemap")}</Link>
                         <Link href="/legal">{tn("legal")}</Link>
@@ -342,9 +377,10 @@ export function IdeShell({ tree, siteUrl, children }: { tree: TreeNode[]; siteUr
                             </a>
                         ) : null}
                     </nav>
-                    <p className="ide-statusbar__meta">
-                        {tf("rights", { year: new Date().getFullYear(), site: SITE_NAME })}
-                    </p>
+                    <div className="ide-statusbar__end">
+                        {UPDATE_NOTICE === "off" ? null : <UpdateBanner mode={UPDATE_NOTICE} />}
+                        <SiteVersion />
+                    </div>
                 </footer>
             </div>
         </DemoContext>

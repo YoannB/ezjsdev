@@ -29,6 +29,7 @@ import {
 import { buildOgPages } from "../lib/og/model";
 import { normalizeSiteUrl } from "../lib/site-url";
 import { validateSplash, type SplashConfig } from "../lib/splash";
+import type { SiteModule, UpdateNoticeMode } from "../lib/update-check";
 
 // Relative imports only (never `@/`): next.config.ts imports this file, and the config loader
 // does not resolve `@/` aliases in the files it imports.
@@ -81,6 +82,29 @@ export const GOOGLE_SITE_VERIFICATION: string = parseSiteVerification(process.en
 // still list every page) and the GitHub links.
 export const HEADER_NAV_ENABLED: boolean = true;
 export const GITHUB_LINK_ENABLED: boolean = true;
+// Versions (docs/architecture.md → Versions). SITE_VERSION = this site's package.json `version`,
+// inlined by next.config.ts (empty outside Next: unit tests, Storybook).
+export const SITE_VERSION: string = process.env.NEXT_PUBLIC_SITE_VERSION ?? "";
+export interface SiteVersionDisplay {
+    readonly enabled: boolean;
+    /** Where the version links to; null = plain text. */
+    readonly href: string | null;
+}
+/** Discreet site version in the status bar (IdeShell.tsx), linked to the GitHub release of its tag (without
+ * a release, GitHub shows the tag; without the tag, 404). */
+export const SITE_VERSION_DISPLAY: SiteVersionDisplay = {
+    enabled: true,
+    href: `${GITHUB_URL}/releases/tag/v${SITE_VERSION}`,
+};
+/** "Made with Axons" credit in the footer: a link to the Axons repository, without its version. */
+export const MADE_WITH_AXONS: boolean = false;
+// Notice shown in a tab left open when another deploy is published (docs/architecture.md → Update
+// notice). "off" = no check; "banner" = a bar that cannot be closed and never blocks; "blocking" = a
+// dialog the visitor must click, except during a game, unsaved input or an AI call.
+export const UPDATE_NOTICE: UpdateNoticeMode = "banner";
+// Standalone modules with their own version, e.g. { id: "my-game", version: GAME_VERSION, notesHref:
+// "/game/notes" }: the notice then names the new version (messages `update.modules.<id>`).
+export const MODULES: readonly SiteModule[] = [];
 /** Brand word: SITE_NAME[0..BRAND_ACCENT_FROM) plain, the rest accented. ezjsdev: the word is
  * plain (the `</>` mark carries the accent colour). */
 export const BRAND_ACCENT_FROM: number = SITE_NAME.length;

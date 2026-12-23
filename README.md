@@ -33,7 +33,7 @@ dans [`mockups/`](mockups/). Le site en ligne fait référence.
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, Material UI 9 derrière une API neutre, `next-intl` 4,
 Vitest, Playwright, Storybook 10, Netlify.
 
-**Version : ezjsdev 0.7.0, basé sur Axons [v0.29.0](https://github.com/YoannB/axons/tree/v0.29.0).**
+**Version : ezjsdev 0.7.0, basé sur Axons [v0.31.0](https://github.com/YoannB/axons/tree/v0.31.0).**
 
 ezjsdev est construit sur le boilerplate [Axons](https://github.com/YoannB/axons) : l'architecture, les conventions et
 la documentation technique viennent de là. `AGENTS.md` et `docs/` sont la documentation (en anglais) du moteur pour
@@ -99,7 +99,7 @@ source par sujet**, modifiée sur place (voir `docs/architecture.md` -> _Site id
 | `components/home/Home.tsx`                                                   | Corps de la page d'accueil.                                                                     |
 | `components/ui/Logo.tsx`, `app/icon.svg`                                     | Logo `</>` et favicon.                                                                          |
 | `styles/tokens.css`, `styles/ui/logo.css`                                    | Jetons de couleur, reflet du logo.                                                              |
-| `styles/layout/ide.css`, `styles/layout/ide-preview.css`                     | Interface IDE et panneau d'aperçu.                                                              |
+| `styles/layout/ide.css`, `styles/layout/ide-preview.css`                     | Interface IDE, barre du bas (version, avis de mise à jour), panneau d'aperçu.                   |
 | `styles/pages/content.css`, `styles/home/demo.css`                           | Pages de contenu et démo « Générer un site ».                                                   |
 | `components/og/OgImage.tsx`                                                  | Couleurs des images de partage (`OG_THEME`).                                                    |
 | `components/site/`                                                           | Composants de l'interface IDE et de la démo.                                                    |
