@@ -149,7 +149,7 @@ Mit Claude haben wir auch festgestellt, dass wir Qwen und die 64k in manchen Tei
 
 Links das Mockup. Rechts die Startseite der Website online, im hellen Theme. Das Mockup misst 1024 x 1536 Pixel. Der Screenshot der Website wurde am 19. Dezember 2026 in 1440 Pixel Breite gemacht und dann auf dieselbe Breite verkleinert. Die Website ist länger, wegen der vom Lastenheft hinzugefügten Abschnitte.
 
-[![Links das Mockup der Startseite, gemacht mit ChatGPT Image. Rechts die Startseite der gelieferten Website, im hellen Theme aufgenommen. Dieselbe Stimmung in Creme und Grün, dasselbe Treppenfoto, dieselben Arbeiten, mit zwei zusätzlichen Abschnitten und einer beigen Fußzeile.](/articles/qwen-atelier/maquette-et-site.webp)](/articles/qwen-atelier/maquette-et-site.webp)
+![Links das Mockup der Startseite, gemacht mit ChatGPT Image. Rechts die Startseite der gelieferten Website, im hellen Theme aufgenommen. Dieselbe Stimmung in Creme und Grün, dasselbe Treppenfoto, dieselben Arbeiten, mit zwei zusätzlichen Abschnitten und einer beigen Fußzeile.](/articles/qwen-atelier/maquette-et-site.webp)
 
 Was treu ist:
 

@@ -149,7 +149,7 @@ Avec Claude, on a aussi constaté qu'on avait surestimé Qwen et les 64k sur cer
 
 À gauche, la maquette. À droite, la page d'accueil du site en ligne, en thème clair. La maquette fait 1024 x 1536 pixels. La capture du site a été faite à 1440 pixels de large le 19 décembre 2026, puis réduite à la même largeur. Le site est plus long, à cause des sections ajoutées par le cahier des charges.
 
-[![À gauche, la maquette de la page d'accueil faite avec ChatGPT Image. À droite, la page d'accueil du site livré, capturée en thème clair. Même ambiance crème et vert, même escalier en photo, mêmes réalisations, avec deux sections en plus et un pied de page beige.](/articles/qwen-atelier/maquette-et-site.webp)](/articles/qwen-atelier/maquette-et-site.webp)
+![À gauche, la maquette de la page d'accueil faite avec ChatGPT Image. À droite, la page d'accueil du site livré, capturée en thème clair. Même ambiance crème et vert, même escalier en photo, mêmes réalisations, avec deux sections en plus et un pied de page beige.](/articles/qwen-atelier/maquette-et-site.webp)
 
 Ce qui est fidèle :
 

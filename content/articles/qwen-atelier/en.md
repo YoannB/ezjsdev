@@ -149,7 +149,7 @@ With Claude, we also found that we had overestimated Qwen and the 64k on some pa
 
 On the left, the mockup. On the right, the home page of the live site, in light theme. The mockup is 1024 x 1536 pixels. The screenshot of the site was taken at 1440 pixels wide on 19 December 2026, then scaled down to the same width. The site is longer, because of the sections added by the specification.
 
-[![On the left, the home page mockup made with ChatGPT Image. On the right, the home page of the delivered site, captured in light theme. Same cream and green mood, same staircase photo, same projects, with two extra sections and a beige footer.](/articles/qwen-atelier/maquette-et-site.webp)](/articles/qwen-atelier/maquette-et-site.webp)
+![On the left, the home page mockup made with ChatGPT Image. On the right, the home page of the delivered site, captured in light theme. Same cream and green mood, same staircase photo, same projects, with two extra sections and a beige footer.](/articles/qwen-atelier/maquette-et-site.webp)
 
 What is faithful:
 

@@ -149,7 +149,7 @@ Con Claude, también vimos que habíamos sobrestimado a Qwen y los 64k en alguna
 
 A la izquierda, la maqueta. A la derecha, la página de inicio del sitio en línea, en tema claro. La maqueta mide 1024 x 1536 píxeles. La captura del sitio se hizo a 1440 píxeles de ancho el 19 de diciembre de 2026, y luego se redujo al mismo ancho. El sitio es más largo, por las secciones añadidas por el pliego de condiciones.
 
-[![A la izquierda, la maqueta de la página de inicio hecha con ChatGPT Image. A la derecha, la página de inicio del sitio entregado, capturada en tema claro. El mismo ambiente crema y verde, la misma escalera en foto, los mismos trabajos, con dos secciones de más y un pie de página beis.](/articles/qwen-atelier/maquette-et-site.webp)](/articles/qwen-atelier/maquette-et-site.webp)
+![A la izquierda, la maqueta de la página de inicio hecha con ChatGPT Image. A la derecha, la página de inicio del sitio entregado, capturada en tema claro. El mismo ambiente crema y verde, la misma escalera en foto, los mismos trabajos, con dos secciones de más y un pie de página beis.](/articles/qwen-atelier/maquette-et-site.webp)
 
 Lo que es fiel:
 

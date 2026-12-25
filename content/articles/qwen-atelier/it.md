@@ -149,7 +149,7 @@ Con Claude abbiamo anche constatato di aver sopravvalutato Qwen e i 64k in alcun
 
 A sinistra, il mockup. A destra, la home page del sito online, in tema chiaro. Il mockup misura 1024 x 1536 pixel. La cattura del sito è stata fatta a 1440 pixel di larghezza il 19 dicembre 2026, poi ridotta alla stessa larghezza. Il sito è più lungo, a causa delle sezioni aggiunte dal capitolato.
 
-[![A sinistra, il mockup della home page fatto con ChatGPT Image. A destra, la home page del sito consegnato, catturata in tema chiaro. Stessa atmosfera crema e verde, stessa scala in foto, stessi lavori, con due sezioni in più e un piè di pagina beige.](/articles/qwen-atelier/maquette-et-site.webp)](/articles/qwen-atelier/maquette-et-site.webp)
+![A sinistra, il mockup della home page fatto con ChatGPT Image. A destra, la home page del sito consegnato, catturata in tema chiaro. Stessa atmosfera crema e verde, stessa scala in foto, stessi lavori, con due sezioni in più e un piè di pagina beige.](/articles/qwen-atelier/maquette-et-site.webp)
 
 Cosa è fedele:
 
