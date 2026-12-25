@@ -366,7 +366,7 @@
         },
         "articles": {
             "title": "Articles",
-            "intro": "Technical articles written between 2013 and 2015, kept as they were as an archive.",
+            "intro": "Technical articles: my recent experiments, and my articles from 2013 to 2015 kept as an archive.",
             "latestTitle": "Latest articles",
             "archivesTitle": "Articles (archives)",
             "viewAll": "All articles",

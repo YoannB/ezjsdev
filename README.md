@@ -17,8 +17,8 @@ Site en ligne : https://ezjsdev.netlify.app
   confidentialité et cookies.
 - **Démonstration « Générer un site »** : déroulé simulé dans le terminal, sans appel IA, qui aboutit à la présentation
   d'Axons.
-- **Articles** : 15 articles d'archives (2013-2015 : Node.js, Angular, Stylus, TopCoder TCO...), avec coloration du code
-  au rendu serveur.
+- **Articles** : des essais récents (IA en local, réseau de neurones) et 15 articles d'archives (2013-2015 : Node.js,
+  Angular, Stylus, TopCoder TCO...), avec coloration du code au rendu serveur.
 - **Pense-bêtes** : 14 aide-mémoire techniques (2013-2017), une deuxième collection Markdown.
 - **Badges et commentaires** : badge « Nouveau » pendant 90 jours, « Archive » avant 2018 ; commentaires Disqus sur les
   entrées non archivées, chargés seulement après consentement.
