@@ -7,13 +7,16 @@ import { acceptCookiesButton, cookieBanner } from "./support/home";
 
 // EZJSDEV archive rules (constants/site.ts → collectionDefaults: { newForDays: 90, archiveBefore:
 // "2018-01-01" }): every migrated article (2013–2015) and reminder (2013–2017) is an archive, never
-// "New", and the reminders home block is titled as archives. The neural-network-js article
-// (2026-11-25) is the only non-archived entry: "New" for 90 days, then no badge at all. Whether it is
-// still new is computed with the site's own rule and "today" in the site's time zone (i18n/request.ts
+// "New", and the reminders home block is titled as archives. The qwen-atelier (2026-12-23) and
+// neural-network-js (2026-11-25) articles are the only non-archived entries: "New" for 90 days, then no
+// badge at all. Whether each one is still new is computed with the site's own rule and "today" in the site's time zone (i18n/request.ts
 // → timeZone), so the spec keeps passing once the window closes.
-const LIVE_ARTICLE = { date: "2026-11-25", title: "Un réseau de neurones en JavaScript, pas à pas" };
-const liveIsNew = () =>
-    entryStatus(LIVE_ARTICLE, resolveRules({}, COLLECTION_DEFAULTS), dayIn(Date.now(), "Europe/Paris")).isNew;
+const LIVE_ARTICLES = [
+    { date: "2026-12-23", title: "Qwen 4 en local : un site dérivé d'Axons, codé sur mon PC de jeu" },
+    { date: "2026-11-25", title: "Un réseau de neurones en JavaScript, pas à pas" },
+];
+const isNew = (article: { date: string; title: string }) =>
+    entryStatus(article, resolveRules({}, COLLECTION_DEFAULTS), dayIn(Date.now(), "Europe/Paris")).isNew;
 
 const at = (locale: string, path = "") => `/${locale}${path}`;
 
@@ -30,7 +33,7 @@ test.describe("Archive badges", () => {
     test.beforeEach(async ({ page }) => {
         await blockDisqus(page);
     });
-    test("every migrated article is an archive; the live one is not, and is new within its window", async ({
+    test("every migrated article is an archive; the live ones are not, and are new within their window", async ({
         page,
     }) => {
         await page.goto(at("fr", "/articles"));
@@ -39,15 +42,19 @@ test.describe("Archive badges", () => {
         // appends the rest, so every card is on screen (the deployed site shows them all at once).
         await page.getByRole("link", { name: "Charger la suite" }).click();
         const cards = page.locator(".article-feed .article-teaser");
-        await expect(cards).toHaveCount(16);
+        await expect(cards).toHaveCount(17);
         await expect(page.locator(".article-feed .entry-badge--archive")).toHaveCount(15);
-        const live = cards.filter({ hasText: LIVE_ARTICLE.title });
-        await expect(live).toHaveCount(1);
-        await expect(live.locator(".entry-badge--archive")).toHaveCount(0);
-        const isNew = liveIsNew();
-        await expect(live.locator(".entry-badge--new")).toHaveCount(isNew ? 1 : 0);
-        // No archive is ever new: the live card is the only one that can carry the badge.
-        await expect(page.locator(".article-feed .entry-badge--new")).toHaveCount(isNew ? 1 : 0);
+        let newCount = 0;
+        for (const article of LIVE_ARTICLES) {
+            const live = cards.filter({ hasText: article.title });
+            await expect(live).toHaveCount(1);
+            await expect(live.locator(".entry-badge--archive")).toHaveCount(0);
+            const liveIsNew = isNew(article);
+            if (liveIsNew) newCount += 1;
+            await expect(live.locator(".entry-badge--new")).toHaveCount(liveIsNew ? 1 : 0);
+        }
+        // No archive is ever new: the live cards are the only ones that can carry the badge.
+        await expect(page.locator(".article-feed .entry-badge--new")).toHaveCount(newCount);
     });
 
     test("an archived reminder page shows the badge and the notice", async ({ page }) => {

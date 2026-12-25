@@ -3,6 +3,7 @@ import {
     displayDomain,
     displayUrl,
     extractOutline,
+    followScroll,
     previewMode,
     readingLine,
     sameOutline,
@@ -158,5 +159,36 @@ describe("display helpers", () => {
 
     it("displayDomain keeps the host only", () => {
         expect(displayDomain("https://ezjs.dev/fr/contact")).toBe("ezjs.dev");
+    });
+});
+
+describe("followScroll", () => {
+    // Entries of 30px in a 100px view: the entry and its neighbours span 90px.
+    const at = (top: number) =>
+        [
+            { top, bottom: top + 30 },
+            { top: top - 30, bottom: top + 60 },
+        ] as const;
+
+    it("does not move while the entry and its neighbours are in view", () => {
+        expect(followScroll(200, 100, ...at(235))).toBe(200);
+    });
+
+    it("moves just enough to show the next entry (down) or the previous one (up)", () => {
+        expect(followScroll(200, 100, ...at(270))).toBe(230);
+        expect(followScroll(200, 100, ...at(210))).toBe(180);
+    });
+
+    it("comes back to the very top for the first entry", () => {
+        expect(followScroll(200, 100, { top: 25, bottom: 55 }, { top: 0, bottom: 85 })).toBe(0);
+    });
+
+    it("a view too small for the neighbours keeps the entry itself, its top first", () => {
+        expect(followScroll(0, 40, ...at(300))).toBe(290);
+        expect(followScroll(0, 20, ...at(300))).toBe(300);
+    });
+
+    it("never goes above the top", () => {
+        expect(followScroll(0, 100, { top: -5, bottom: 20 }, { top: -5, bottom: 50 })).toBe(0);
     });
 });

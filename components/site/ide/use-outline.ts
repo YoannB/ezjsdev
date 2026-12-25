@@ -15,7 +15,8 @@ import { activeSection, extractOutline, readingLine, sameOutline, type OutlineIt
 //   scroll when the terminal below it folds or unfolds, and so does the page when images load.
 // An outline click PINS its item as the section being read (`select`): several last headings may
 // share the bottom of the scroll range, so the scroll position alone cannot tell which one was
-// chosen. The pin lasts until the visitor scrolls by themself (wheel, touch, pointer, scroll keys).
+// chosen. The pin lasts until the visitor scrolls by themself (wheel, touch, pointer, scroll keys);
+// on desktop, scrolling the preview panel is not scrolling the page: the pin holds.
 // The server snapshot is empty and not `ready`: the outline appears after hydration, without mismatch.
 // Pure parts (extraction, reading line, active section): preview-model.ts.
 
@@ -35,6 +36,8 @@ const LINE = 0.3;
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 /** Events through which the visitor scrolls by themself (a programmatic scroll sends none). */
 const INTENT_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+/** The panel that shows the outline: its own scroller on desktop. */
+const PANEL = ".ide-panel--preview";
 
 function scrolls(el: HTMLElement): boolean {
     return /(auto|scroll)/.test(getComputedStyle(el).overflowY);
@@ -93,6 +96,7 @@ export function createOutlineStore(rootId: string): OutlineStore {
     const onIntent = (event: Event) => {
         if (pinned === null) return;
         if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return;
+        if (scroller && event.target instanceof Element && event.target.closest(PANEL)) return;
         pinned = null;
         schedule();
     };

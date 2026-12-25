@@ -14,6 +14,16 @@ const FULL_WIDTH = 819;
 const BODY_FULL = `${DIR}/smallpolygons-seed1.png`;
 const BODY_ALT = "Capture seed 1";
 
+/** The Qwen article: `imageFrame: false`, a 1200x630 cover that opens another file, a portrait infographic. */
+const QWEN = {
+    article: "/fr/articles/qwen-4-en-local-un-site-derive-d-axons",
+    full: "/articles/qwen-atelier/infographie.png",
+    fullWidth: 1080,
+    body: "/articles/qwen-atelier/maquette-et-site.webp",
+    cover: "/articles/qwen-atelier/couverture.png",
+    card: "/articles/qwen-atelier/vignette.webp",
+};
+
 const cover = (page: Page) => page.getByRole("link", { name: "Agrandir l'image", exact: true });
 const bodyImage = (page: Page) => page.getByRole("link", { name: `${BODY_ALT} Agrandir l'image`, exact: true });
 const modal = (page: Page) => page.getByRole("dialog", { name: "Image agrandie" });
@@ -248,6 +258,78 @@ test.describe("Article cover and body images", () => {
                     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
                     .analyze();
                 expect(results.violations.map((v) => v.id)).toEqual([]);
+            });
+        }
+    });
+
+    test.describe("Qwen article: cover without frame, larger image in another file", () => {
+        const qwenBodyImage = (page: Page) => page.locator(`.article-body a[href="${QWEN.body}"]`);
+
+        test.beforeEach(({ page }) => open(page, QWEN.article));
+
+        test("no frame on the cover and the body image; the body does not link to the infographic", async ({
+            page,
+        }) => {
+            for (const link of [cover(page), qwenBodyImage(page)]) {
+                await expect(link.locator("img")).toHaveCSS("border-top-width", "0px");
+                await expect(link.locator("img")).toHaveCSS("border-top-left-radius", "0px");
+            }
+            await expect(page.locator(`.article-body a[href="${QWEN.full}"]`)).toHaveCount(0);
+        });
+
+        test("the cards show their own image (imageCard), the article keeps its cover", async ({ page }) => {
+            await expect(cover(page).locator("img")).toHaveAttribute("src", QWEN.cover);
+            for (const url of ["/fr/articles", "/fr"]) {
+                await page.goto(url);
+                const card = page.locator(".article-card", { hasText: "Qwen 4 en local" }).locator("img");
+                await expect(card).toHaveAttribute("src", QWEN.card);
+                await card.scrollIntoViewIfNeeded();
+                await expect.poll(() => card.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1000);
+            }
+        });
+
+        test("the infographic is requested on opening only", async ({ page }) => {
+            const requests: string[] = [];
+            page.on("request", (r) => requests.push(new URL(r.url()).pathname));
+            await page.reload();
+            await page.waitForLoadState("load");
+            await expect(page.locator("#app-splash")).toHaveClass(/is-leaving/);
+            expect(requests).not.toContain(QWEN.full);
+            await cover(page).click();
+            await expect(modal(page).getByRole("button", { name: "Zoomer" })).toBeVisible();
+            expect(requests).toContain(QWEN.full);
+        });
+
+        for (const viewport of [
+            { width: 375, height: 700 },
+            { width: 1280, height: 720 },
+        ]) {
+            test(`${viewport.width}px: the portrait infographic fits the screen, then shows at its own size`, async ({
+                page,
+            }) => {
+                await page.setViewportSize(viewport);
+                await cover(page).click();
+                const zoom = modal(page).getByRole("button", { name: "Zoomer" });
+                await expect(zoom).toBeVisible();
+                await expect(fullImage(page)).toBeInViewport({ ratio: 1 });
+                await zoom.click();
+                // Its own pixel size: its small text is readable.
+                expect((await fullImage(page).boundingBox())!.width).toBeCloseTo(QWEN.fullWidth, 0);
+            });
+
+            test(`${viewport.width}px: the mockup and site image opens in the modal, the address does not change`, async ({
+                page,
+            }) => {
+                await page.setViewportSize(viewport);
+                const url = page.url();
+                await qwenBodyImage(page).click();
+                await expect(modal(page).getByRole("button", { name: "Zoomer" })).toBeVisible();
+                await expect(fullImage(page)).toHaveAttribute("src", QWEN.body);
+                await expect(fullImage(page)).toBeInViewport({ ratio: 1 });
+                await page.keyboard.press("Escape");
+                await expect(modal(page)).toBeHidden();
+                await expect(qwenBodyImage(page)).toBeFocused();
+                expect(page.url()).toBe(url);
             });
         }
     });

@@ -120,6 +120,26 @@ export function readingLine(height: number, scrollTop: number, maxScroll: number
     return base + (height - base) * progress;
 }
 
+/** A vertical span, in px from the top of the scrolled content. */
+export interface Span {
+    readonly top: number;
+    readonly bottom: number;
+}
+
+/**
+ * Scroll position of the outline's panel that shows the active entry (`item`) with its neighbours
+ * (`around`: from the entry before to the entry after). Unchanged when they are already in view,
+ * else the shortest move. A view too small for all of them keeps the entry itself, its top first.
+ */
+export function followScroll(scrollTop: number, viewHeight: number, item: Span, around: Span): number {
+    let next = scrollTop;
+    for (const span of [around, item]) {
+        next = Math.max(next, span.bottom - viewHeight);
+        next = Math.min(next, span.top);
+    }
+    return Math.max(0, next);
+}
+
 /** Host + path of a URL as shown in an address bar or a share card ("ezjs.dev/fr/contact"). */
 export function displayUrl(url: string): string {
     return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
