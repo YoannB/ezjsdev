@@ -73,8 +73,10 @@ describe("images of the Markdown entries", () => {
         expect(found).toEqual([]);
     });
 
-    it.each(cases)("%s, %s: the cover and its full image are files of this site", (id, locale) => {
-        const covers = entries(id, locale).flatMap(({ image, imageFull }) => [image, imageFull].filter((f) => !!f));
+    it.each(cases)("%s, %s: the cover, its full image and its card image are files of this site", (id, locale) => {
+        const covers = entries(id, locale).flatMap(({ image, imageFull, imageCard }) =>
+            [image, imageFull, imageCard].filter((f) => !!f),
+        );
         expect(covers.filter((file) => !file!.startsWith("/") || !inPublic(file!))).toEqual([]);
     });
 
