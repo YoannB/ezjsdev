@@ -30,6 +30,7 @@ import { buildOgPages } from "../lib/og/model";
 import { normalizeSiteUrl } from "../lib/site-url";
 import { validateSplash, type SplashConfig } from "../lib/splash";
 import type { SiteModule, UpdateNoticeMode } from "../lib/update-check";
+import { BUILT_WITH } from "./built-with";
 
 // Relative imports only (never `@/`): next.config.ts imports this file, and the config loader
 // does not resolve `@/` aliases in the files it imports.
@@ -211,12 +212,17 @@ export const collectionRules = (collection: CollectionConfig): ResolvedRules =>
 /** Entries per listing page of a collection: its own pageSize, else the site default. */
 export const collectionPageSize = (collection: CollectionConfig): number =>
     collection.pageSize ?? COLLECTION_DEFAULTS.pageSize ?? DEFAULT_PAGE_SIZE;
-/** Routes of the disabled collections (nav and sitemap.xml skip them). */
-export const HIDDEN_HREFS: readonly string[] = hiddenHrefs(COLLECTIONS);
+/** The "Built with" page is on when it has a site to show (constants/built-with.ts). */
+export const BUILT_WITH_ENABLED: boolean = BUILT_WITH.length > 0;
+/** Routes of the disabled collections and pages (nav and sitemap.xml skip them). */
+export const HIDDEN_HREFS: readonly string[] = [
+    ...hiddenHrefs(COLLECTIONS),
+    ...(BUILT_WITH_ENABLED ? [] : ["/built-with"]),
+];
 export const ENABLED_COLLECTIONS = COLLECTIONS.filter((c) => c.enabled);
 
 // Footer + HTML sitemap: every entry, in this order (labels: messages `nav.<id>`). A disabled
-// collection drops its entry. Header: HEADER_NAV (an entry with `header: false` stays out of it,
+// collection or page drops its entry. Header: HEADER_NAV (an entry with `header: false` stays out of it,
 // keeping the header short).
 interface NavEntry {
     readonly href: string;
@@ -269,6 +275,7 @@ export const OG_PAGES: Readonly<Record<string, string>> = buildOgPages(
         "/services": "pages.services",
         "/projects": "pages.projects",
         "/contact": "pages.contact",
+        ...(BUILT_WITH_ENABLED ? { "/built-with": "pages.builtWith" } : {}),
         "/sitemap": "pages.sitemap",
         "/legal": "pages.legal",
         "/privacy": "pages.privacy",
