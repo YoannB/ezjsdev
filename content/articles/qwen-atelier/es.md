@@ -13,7 +13,7 @@ Durante 6 días, en diciembre de 2026, un modelo de IA escribió el código de u
 - el sitio en [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), con un formulario de cita en modo demo (no se envía nada)
 - el código en [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-Este artículo amplía mi [publicación de LinkedIn del 15 de diciembre de 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Una publicación obliga a recortar. Aquí retomo el marco de la prueba, las cifras, lo que funcionó y lo que se atascó. También respondo a las preguntas que me hicieron. Las imágenes están en francés.
+Este artículo amplía mi [publicación de LinkedIn del 15 de diciembre de 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Una publicación obliga a recortar. Aquí retomo el marco de la prueba, las cifras, lo que funcionó y lo que se atascó. Añado respuestas a las preguntas que había previsto. Las imágenes están en francés.
 
 ## El hardware y el modelo
 
@@ -176,7 +176,7 @@ La publicación también suscitó preguntas sobre el diseño y la accesibilidad.
 
 En cuanto a la accesibilidad, PageSpeed Insights da 100 en la página de inicio el 19 de diciembre de 2026, tanto en móvil como en ordenador. Es un control automático, que solo ve una parte de los problemas. La base Axons ya aporta la navegación con el teclado, un enlace para saltar al contenido, un selector de idioma accesible y el tema oscuro. El pliego de condiciones pedía además contrastes WCAG AA. Pero la prueba axe con Playwright formaba parte de las pruebas e2e no lanzadas. Por tanto, este punto no se verificó. Es justamente esta prueba la que permite validar los umbrales y corregirlos. Una instrucción sola no basta, ni siquiera con un gran modelo en línea.
 
-## Preguntas frecuentes
+## Las preguntas que había previsto
 
 ### Por qué en local y no con una API?
 

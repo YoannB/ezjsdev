@@ -13,7 +13,7 @@ Pendant 6 jours, en décembre 2026, un modèle d'IA a écrit le code d'un site w
 - le site sur [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), avec un formulaire de rendez-vous en mode démo (rien n'est envoyé)
 - le code sur [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-Cet article développe mon [post LinkedIn du 15 décembre 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Un post oblige à couper. Ici, je reprends le cadre du test, les chiffres, ce qui a marché et ce qui a coincé. Je réponds aussi aux questions qu'on m'a posées.
+Cet article développe mon [post LinkedIn du 15 décembre 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Un post oblige à couper. Ici, je reprends le cadre du test, les chiffres, ce qui a marché et ce qui a coincé. J'ajoute des réponses aux questions que j'avais anticipées.
 
 ## Le matériel et le modèle
 
@@ -176,7 +176,7 @@ Le post a aussi suscité des questions sur le design et l'accessibilité. Le des
 
 Pour l'accessibilité, PageSpeed Insights donne 100 sur la page d'accueil le 19 décembre 2026, sur mobile comme sur ordinateur. C'est un contrôle automatique, qui ne voit qu'une partie des problèmes. Le socle Axons apporte déjà la navigation au clavier, un lien d'évitement, un sélecteur de langue accessible et le thème sombre. Le cahier des charges demandait en plus des contrastes WCAG AA. Mais le test axe avec Playwright faisait partie des tests e2e non lancés. Ce point n'a donc pas été vérifié. C'est justement ce test qui permet de valider les seuils et de les corriger. Une consigne seule ne suffit pas, même avec un gros modèle en ligne.
 
-## Questions fréquentes
+## Les questions que j'avais anticipées
 
 ### Pourquoi en local et pas avec une API ?
 

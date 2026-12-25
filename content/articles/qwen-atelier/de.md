@@ -13,7 +13,7 @@ imageFrame: false
 - die Website auf [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), mit einem Terminformular im Demo-Modus (es wird nichts gesendet)
 - der Code auf [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-Dieser Artikel vertieft meinen [LinkedIn-Beitrag vom 15. Dezember 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Ein Beitrag zwingt zum Kürzen. Hier gehe ich auf den Rahmen des Tests ein, auf die Zahlen, auf das, was funktioniert hat, und auf das, was gehakt hat. Ich beantworte auch die Fragen, die mir gestellt wurden. Die Bilder sind auf Französisch.
+Dieser Artikel vertieft meinen [LinkedIn-Beitrag vom 15. Dezember 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Ein Beitrag zwingt zum Kürzen. Hier gehe ich auf den Rahmen des Tests ein, auf die Zahlen, auf das, was funktioniert hat, und auf das, was gehakt hat. Dazu kommen Antworten auf die Fragen, die ich erwartet hatte. Die Bilder sind auf Französisch.
 
 ## Die Hardware und das Modell
 
@@ -176,7 +176,7 @@ Der Beitrag hat auch Fragen zu Design und Barrierefreiheit ausgelöst. Das Desig
 
 Zur Barrierefreiheit gibt PageSpeed Insights am 19. Dezember 2026 für die Startseite 100, auf dem Handy wie auf dem Computer. Das ist eine automatische Prüfung, die nur einen Teil der Probleme sieht. Die Basis Axons bringt bereits die Tastaturnavigation, einen Skip-Link, eine barrierefreie Sprachauswahl und das dunkle Theme mit. Das Lastenheft verlangte zusätzlich Kontraste nach WCAG AA. Aber der axe-Test mit Playwright gehörte zu den nicht gestarteten e2e-Tests. Dieser Punkt wurde also nicht geprüft. Genau dieser Test erlaubt es, die Schwellenwerte zu prüfen und zu korrigieren. Eine Anweisung allein reicht nicht, auch nicht mit einem großen Online-Modell.
 
-## Häufige Fragen
+## Die Fragen, die ich erwartet hatte
 
 ### Warum lokal und nicht mit einer API?
 

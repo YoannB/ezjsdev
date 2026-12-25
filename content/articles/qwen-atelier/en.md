@@ -13,7 +13,7 @@ For 6 days, in December 2026, an AI model wrote the code of a website. It ran on
 - the site at [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), with an appointment form in demo mode (nothing is sent)
 - the code at [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-This article expands on my [LinkedIn post of 15 December 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). A post forces you to cut. Here, I go over the setup of the test, the figures, what worked and what got stuck. I also answer the questions people asked me. The images are in French.
+This article expands on my [LinkedIn post of 15 December 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). A post forces you to cut. Here, I go over the setup of the test, the figures, what worked and what got stuck. I also add answers to the questions I had anticipated. The images are in French.
 
 ## The hardware and the model
 
@@ -176,7 +176,7 @@ The post also raised questions about design and accessibility. Design was not th
 
 For accessibility, PageSpeed Insights gives 100 on the home page on 19 December 2026, on mobile as on desktop. It is an automatic check, which only sees part of the problems. The Axons base already brings keyboard navigation, a skip link, an accessible language switcher and the dark theme. The specification also asked for WCAG AA contrast. But the axe test with Playwright was part of the e2e tests that were not run. So this point was not checked. It is precisely this test that makes it possible to validate the thresholds and fix them. An instruction alone is not enough, even with a large online model.
 
-## Frequently asked questions
+## The questions I had anticipated
 
 ### Why locally and not with an API?
 

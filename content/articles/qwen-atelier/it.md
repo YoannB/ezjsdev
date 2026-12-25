@@ -13,7 +13,7 @@ Per 6 giorni, a dicembre 2026, un modello di IA ha scritto il codice di un sito 
 - il sito su [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), con un modulo di appuntamento in modalità demo (non viene inviato nulla)
 - il codice su [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-Questo articolo sviluppa il mio [post LinkedIn del 15 dicembre 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Un post obbliga a tagliare. Qui riprendo il contesto del test, i numeri, ciò che ha funzionato e ciò che si è inceppato. Rispondo anche alle domande che mi sono state fatte. Le immagini sono in francese.
+Questo articolo sviluppa il mio [post LinkedIn del 15 dicembre 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Un post obbliga a tagliare. Qui riprendo il contesto del test, i numeri, ciò che ha funzionato e ciò che si è inceppato. Aggiungo le risposte alle domande che avevo previsto. Le immagini sono in francese.
 
 ## L'hardware e il modello
 
@@ -176,7 +176,7 @@ Il post ha suscitato anche domande sul design e sull'accessibilità. Il design n
 
 Per l'accessibilità, PageSpeed Insights dà 100 sulla home page il 19 dicembre 2026, sia da mobile sia da computer. È un controllo automatico, che vede solo una parte dei problemi. La base Axons porta già la navigazione da tastiera, un link per saltare al contenuto, un selettore di lingua accessibile e il tema scuro. Il capitolato chiedeva in più contrasti WCAG AA. Ma il test axe con Playwright faceva parte dei test e2e non lanciati. Questo punto quindi non è stato verificato. È proprio questo test che permette di validare le soglie e di correggerle. Un'istruzione da sola non basta, nemmeno con un grande modello online.
 
-## Domande frequenti
+## Le domande che avevo previsto
 
 ### Perché in locale e non con un'API?
 

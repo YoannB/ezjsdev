@@ -13,7 +13,7 @@ Durante 6 dias, em dezembro de 2026, um modelo de IA escreveu o código de um si
 - o site em [atelier-chene-fil-qwen4.netlify.app](https://atelier-chene-fil-qwen4.netlify.app/), com um formulário de marcação em modo demo (nada é enviado)
 - o código em [github.com/YoannB/atelier-chene-fil-qwen4](https://github.com/YoannB/atelier-chene-fil-qwen4)
 
-Este artigo desenvolve a minha [publicação no LinkedIn de 15 de dezembro de 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Uma publicação obriga a cortar. Aqui retomo o enquadramento do teste, os números, o que funcionou e o que encravou. Respondo também às perguntas que me fizeram. As imagens estão em francês.
+Este artigo desenvolve a minha [publicação no LinkedIn de 15 de dezembro de 2026](https://www.linkedin.com/feed/update/urn:li:activity:7538584080553123840/). Uma publicação obriga a cortar. Aqui retomo o enquadramento do teste, os números, o que funcionou e o que encravou. Acrescento respostas às perguntas que tinha previsto. As imagens estão em francês.
 
 ## O hardware e o modelo
 
@@ -176,7 +176,7 @@ A publicação também suscitou perguntas sobre o design e a acessibilidade. O d
 
 Quanto à acessibilidade, o PageSpeed Insights dá 100 na página inicial a 19 de dezembro de 2026, tanto em telemóvel como em computador. É um controlo automático, que só vê uma parte dos problemas. A base Axons já traz a navegação com o teclado, uma ligação para saltar para o conteúdo, um seletor de língua acessível e o tema escuro. O caderno de encargos pedia além disso contrastes WCAG AA. Mas o teste axe com o Playwright fazia parte dos testes e2e não lançados. Este ponto não foi, portanto, verificado. É precisamente este teste que permite validar os limiares e corrigi-los. Uma instrução sozinha não chega, nem mesmo com um grande modelo online.
 
-## Perguntas frequentes
+## As perguntas que eu tinha previsto
 
 ### Porquê em local e não com uma API?
 
