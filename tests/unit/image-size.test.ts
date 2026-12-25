@@ -67,10 +67,10 @@ describe("imageSize", () => {
         expect(imageSize(svg('viewBox="0 0 24 12"'))).toEqual({ width: 1200, height: 600 });
         expect(imageSize(svg('width="100%" height="100%" viewBox="0,0,24,12"'))).toEqual({ width: 1200, height: 600 });
     });
-    it("the demo cover", () => {
-        expect(imageSize(readFileSync("public/articles/writing-articles/cover.svg"))).toEqual({
-            width: 1200,
-            height: 630,
+    it("a real cover", () => {
+        expect(imageSize(readFileSync("public/articles/material-design/material-design.css.png"))).toEqual({
+            width: 1445,
+            height: 885,
         });
     });
     it.each([
