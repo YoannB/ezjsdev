@@ -5,6 +5,7 @@ date: 2026-12-23
 description: "Per 6 giorni, Qwen 4 ha programmato un sito derivato da Axons sul mio PC da gioco. Il contesto, i numeri e ciò che si è inceppato."
 image: /articles/qwen-atelier/couverture.png
 imageFull: /articles/qwen-atelier/infographie.png
+imageCard: /articles/qwen-atelier/vignette.webp
 imageFrame: false
 ---
 

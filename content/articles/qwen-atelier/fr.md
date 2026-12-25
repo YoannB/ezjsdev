@@ -5,6 +5,7 @@ date: 2026-12-23
 description: "Pendant 6 jours, Qwen 4 a codé un site dérivé d'Axons sur mon PC de jeu. Le cadre, les chiffres et ce qui a coincé."
 image: /articles/qwen-atelier/couverture.png
 imageFull: /articles/qwen-atelier/infographie.png
+imageCard: /articles/qwen-atelier/vignette.webp
 imageFrame: false
 ---
 

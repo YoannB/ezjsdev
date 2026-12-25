@@ -5,6 +5,7 @@ date: 2026-12-23
 description: "6 Tage lang hat Qwen 4 auf meinem Gaming-PC eine Website auf Basis von Axons programmiert. Der Rahmen, die Zahlen und was gehakt hat."
 image: /articles/qwen-atelier/couverture.png
 imageFull: /articles/qwen-atelier/infographie.png
+imageCard: /articles/qwen-atelier/vignette.webp
 imageFrame: false
 ---
 

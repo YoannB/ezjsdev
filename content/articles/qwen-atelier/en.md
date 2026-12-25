@@ -5,6 +5,7 @@ date: 2026-12-23
 description: "For 6 days, Qwen 4 coded a site derived from Axons on my gaming PC. The setup, the figures and what got stuck."
 image: /articles/qwen-atelier/couverture.png
 imageFull: /articles/qwen-atelier/infographie.png
+imageCard: /articles/qwen-atelier/vignette.webp
 imageFrame: false
 ---
 

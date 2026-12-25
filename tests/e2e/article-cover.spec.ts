@@ -20,6 +20,8 @@ const QWEN = {
     full: "/articles/qwen-atelier/infographie.png",
     fullWidth: 1080,
     body: "/articles/qwen-atelier/maquette-et-site.webp",
+    cover: "/articles/qwen-atelier/couverture.png",
+    card: "/articles/qwen-atelier/vignette.webp",
 };
 
 const cover = (page: Page) => page.getByRole("link", { name: "Agrandir l'image", exact: true });
@@ -275,6 +277,17 @@ test.describe("Article cover and body images", () => {
             await expect(page.locator(`.article-body a[href="${QWEN.full}"]`)).toHaveCount(0);
         });
 
+        test("the cards show their own image (imageCard), the article keeps its cover", async ({ page }) => {
+            await expect(cover(page).locator("img")).toHaveAttribute("src", QWEN.cover);
+            for (const url of ["/fr/articles", "/fr"]) {
+                await page.goto(url);
+                const card = page.locator(".article-card", { hasText: "Qwen 4 en local" }).locator("img");
+                await expect(card).toHaveAttribute("src", QWEN.card);
+                await card.scrollIntoViewIfNeeded();
+                await expect.poll(() => card.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1000);
+            }
+        });
+
         test("the infographic is requested on opening only", async ({ page }) => {
             const requests: string[] = [];
             page.on("request", (r) => requests.push(new URL(r.url()).pathname));
@@ -309,11 +322,6 @@ test.describe("Article cover and body images", () => {
             }) => {
                 await page.setViewportSize(viewport);
                 const url = page.url();
-                // Lazy, and no place reserved before it loads: bring its section into view, as a reader does.
-                await page
-                    .getByRole("heading", { name: "La maquette et le site livré" })
-                    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-                await expect(qwenBodyImage(page)).toBeVisible();
                 await qwenBodyImage(page).click();
                 await expect(modal(page).getByRole("button", { name: "Zoomer" })).toBeVisible();
                 await expect(fullImage(page)).toHaveAttribute("src", QWEN.body);
